@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRAPHSE — Smart Campus Ecosystem 4.0</title>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"TRAPHSE","short_name":"TRAPHSE","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#0f172a"}' />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
@@ -15,24 +16,40 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --input-bg: #ffffff;
+    }
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --input-bg: #1e293b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 75px; transition: background 0.25s, color 0.25s; }
     header {
       background: linear-gradient(135deg, var(--navy), var(--navy-2));
-      color: white; padding: 18px 16px; text-align: center;
+      color: white; padding: 16px; text-align: center;
       position: sticky; top: 0; z-index: 1000;
     }
     header h1 { font-size: 18px; letter-spacing: 0.5px; }
     header p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .theme-btn {
+      position: absolute; right: 12px; top: 14px;
+      background: rgba(255,255,255,0.15); color: #fff;
+      border: none; border-radius: 8px; padding: 6px 9px; font-size: 14px; cursor: pointer;
+    }
     .container { padding: 14px; max-width: 900px; margin: auto; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 16px; margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    .card h2 { font-size: 16px; margin-bottom: 10px; color: var(--navy); }
-    .card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .card h2 { font-size: 16px; margin-bottom: 10px; color: var(--text); }
+    .card h3 { font-size: 14px; margin: 10px 0 6px; color: var(--gold); }
+    .card p, .card li { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .card ul { padding-left: 18px; margin-top: 6px; }
     button {
       padding: 11px; border: none; border-radius: 8px;
       font-weight: 600; font-size: 14px; cursor: pointer;
@@ -41,16 +58,16 @@
     .danger { background: #ef4444; color: white; }
     .success { background: #22c55e; color: white; }
     .gold { background: var(--gold); color: #0f172a; }
-    input, select {
+    input, select, textarea {
       padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: white; color: var(--text); width: 100%; margin-bottom: 8px;
+      background: var(--input-bg); color: var(--text); width: 100%; margin-bottom: 8px;
     }
     .hidden { display: none; }
     #map { height: 300px; width: 100%; border-radius: 12px; margin-bottom: 10px; }
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--navy); display: flex; justify-content: space-around;
-      padding: 10px 4px; z-index: 2000;
+      padding: 9px 4px; z-index: 2000;
     }
     nav.bottom button {
       background: transparent; color: #94a3b8; font-size: 11px;
@@ -66,17 +83,36 @@
       display: inline-block; background: #fef3c7; color: #92400e;
       font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 600;
     }
+    .pill {
+      display: inline-block; background: rgba(59,130,246,0.15); color: #3b82f6;
+      font-size: 12px; padding: 4px 9px; border-radius: 20px; margin: 3px 3px 3px 0;
+    }
+    .shuttle-icon { font-size: 22px; line-height: 1; transition: transform 0.3s ease; }
+    #toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; z-index: 9999; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    #toast.show { opacity: 1; }
+    iframe.jitsi {
+      width: 100%; height: 320px; border: none; border-radius: 12px; margin-top: 8px;
+    }
   </style>
 </head>
 <body>
+  <div id="toast"></div>
   <header>
     <h1>🚌 TRAPHSE</h1>
     <p>Connecting Mobility, Education, Technology & Student Innovation</p>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
   </header>
 
+  <!-- HOME -->
   <div id="page-home" class="container">
     <div class="card">
-      <h2>Welcome to TRAPHSE 4.0</h2>
+      <span class="badge">Ecosystem 4.0</span>
+      <h2 style="margin-top:8px;">Welcome to TRAPHSE</h2>
       <p>Your KNUST digital campus ecosystem — live shuttle tracking, academic tools, student community and founder portfolio.</p>
       <div class="grid-2" style="margin-top:12px;">
         <button class="gold" onclick="go('tracker')">🚌 Shuttle Tracker</button>
@@ -86,12 +122,12 @@
       </div>
     </div>
     <div class="card">
-      <span class="badge">Phase 1 Live</span>
-      <h2 style="margin-top:8px;">What's Working Now</h2>
-      <p>✅ Live GPS Shuttle Tracker<br>✅ KNUST CWA Calculator<br>✅ Founder Profile<br>✅ Module Navigation</p>
+      <h2>What's Working Now</h2>
+      <p>✅ Live GPS Shuttle Tracker + KNUST Stops & ETA<br>✅ KNUST CWA + Target CWA Calculator<br>✅ Founder Portfolio<br>✅ Live Learning Rooms (Jitsi)<br>✅ Installable PWA + Dark Mode</p>
     </div>
   </div>
 
+  <!-- TRACKER -->
   <div id="page-tracker" class="container hidden">
     <div class="card">
       <h2>🚌 Live Shuttle Tracker</h2>
@@ -103,57 +139,129 @@
         <button class="success" style="width:100%;" onclick="startRiderView()">View as Rider (No login)</button>
       </div>
       <div id="driverPanel" class="hidden">
+        <p id="gpsInfo" style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px;">GPS ready</p>
         <button id="shareBtn" class="primary" style="width:100%;margin-bottom:8px;" onclick="toggleSharing()">Start Sharing Location</button>
         <button class="danger" style="width:100%;" onclick="logout()">Logout</button>
       </div>
       <div id="riderPanel" class="hidden">
         <p id="riderStatus" style="text-align:center;margin-top:8px;color:var(--muted);">Waiting for shuttle location...</p>
+        <div id="stopInfo" style="font-size:13px;margin-top:8px;padding:10px;background:rgba(59,130,246,0.12);border-radius:8px;color:var(--text);display:none;"></div>
         <button class="danger" style="width:100%;margin-top:8px;" onclick="location.reload()">Back</button>
       </div>
     </div>
+    <div class="card">
+      <h2>📍 KNUST Campus Landmarks & Stops</h2>
+      <p style="font-size:13px;margin-bottom:8px;">Tap any landmark below to center the map:</p>
+      <div id="stopsList" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
+    </div>
   </div>
 
+  <!-- ACADEMICS -->
   <div id="page-academics" class="container hidden">
     <div class="card">
       <h2>🎓 KNUST CWA Calculator</h2>
-      <p style="margin-bottom:10px;">Enter your course marks (KNUST uses Cumulative Weighted Average, not GPA).</p>
+      <p style="margin-bottom:10px;">Enter course marks (KNUST uses Cumulative Weighted Average, not GPA).</p>
       <div id="courseList"></div>
       <button class="success" style="width:100%;margin-bottom:8px;" onclick="addCourse()">+ Add Course</button>
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <input id="prevCredits" type="number" placeholder="Prev. Credits" />
         <input id="prevMarks" type="number" placeholder="Prev. Weighted Marks" />
       </div>
-      <button class="gold" style="width:100%;margin-bottom:8px;" onclick="calculateCWA()">Calculate CWA</button>
+      <button class="gold" style="width:100%;margin-bottom:8px;" onclick="calculateCWA()">Calculate CWA & Save History</button>
       <div id="cwaResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
     </div>
     <div class="card">
-      <h2>Department & Regulations</h2>
-      <p>Official KNUST Geography & Rural Development data, academic regulations, and learning resources will be added in Phase 2 after verification from <strong>geography.knust.edu.gh</strong>.</p>
+      <h2>🎯 Target CWA Calculator</h2>
+      <p style="margin-bottom:8px;">Find out what average mark you need next semester to reach your target CWA.</p>
+      <input id="targetCWA" type="number" placeholder="Target CWA (e.g. 75)" />
+      <input id="nextCredits" type="number" placeholder="Next Semester Credits (e.g. 18)" />
+      <button class="primary" style="width:100%;" onclick="calculateTargetCWA()">Calculate Needed Average</button>
+      <div id="targetResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
+    </div>
+    <div class="card">
+      <h2>📈 Saved CWA History (This Device)</h2>
+      <div id="cwaHistory" style="font-size:13px;color:var(--muted);">No saved calculations yet.</div>
+    </div>
+    <div class="card">
+      <h2>🏛️ Geography & Rural Development (KNUST)</h2>
+      <p>Official departmental information, lecturer profiles, and programmes from <strong>geography.knust.edu.gh</strong> will be linked here after verification.</p>
+      <h3>Academic Levels</h3>
+      <span class="pill">Level 100</span><span class="pill">Level 200</span><span class="pill">Level 300</span><span class="pill">Level 400</span>
+      <h3>GIS & Remote Sensing Learning Centre</h3>
+      <p>QGIS, ArcGIS, Cartography, Spatial Analysis, Google Earth Engine, GeoAI and Dissertation resources will be added in Phase 2.</p>
+    </div>
+    <div class="card">
+      <h2>📘 University Regulations Summary</h2>
+      <ul>
+        <li>CWA calculation rules & academic probation</li>
+        <li>Examination regulations & attendance</li>
+        <li>Trailed courses & supplementary exams</li>
+        <li>Graduation requirements</li>
+      </ul>
+      <p style="margin-top:8px;font-size:12px;">Always confirm with official KNUST student handbook.</p>
     </div>
   </div>
 
+  <!-- FOUNDER -->
   <div id="page-founder" class="container hidden">
     <div class="card">
       <h2>👤 Wright Kenneth Sarpong</h2>
       <p><strong>Founder & Developer of TRAPHSE</strong></p>
       <p>BA Geography and Rural Development — KNUST | GIS & Remote Sensing Specialist</p>
       <p style="margin-top:8px;">Team Owner & Lead — NASA Space Apps Challenge 2026 | GEOSA KNUST Leader | Yomi Ghana Campus Ambassador.</p>
-      <div style="margin-top:12px;border:1px dashed #cbd5e1;padding:14px;border-radius:10px;text-align:center;color:var(--muted);font-size:13px;">
-        📸 Upload your two real photos to the GitHub repo as <strong>founder1.jpg</strong> and <strong>founder2.jpg</strong>.
-      </div>
-      <img src="founder1.jpg" class="founder-img" alt="Founder" style="margin-top:12px;" onerror="this.style.display='none'">
+      <img src="founder1.jpg" class="founder-img" alt="Founder Portrait" style="margin-top:12px;" onerror="this.style.display='none'">
       <img src="founder2.jpg" class="founder-img" alt="Founder at KNUST" onerror="this.style.display='none'">
+    </div>
+    <div class="card">
+      <h2>📖 My Story & Academic Journey</h2>
+      <p>Studying BA Geography and Rural Development at KNUST with a specialization in GIS and Remote Sensing. Passionate about solving campus mobility and academic challenges through technology.</p>
+    </div>
+    <div class="card">
+      <h2>🏆 Leadership & Projects</h2>
+      <ul>
+        <li>Founder & Developer — TRAPHSE Shuttle Tracker</li>
+        <li>Team Owner & Lead — NASA Space Apps Challenge 2026</li>
+        <li>GEOSA KNUST Leader (Former Financial Secretary & Head of Research & Career Development)</li>
+        <li>Yomi Ghana Campus Ambassador</li>
+        <li>Youth Member of Parliament for Kumawu, YGI-UNYA Ghana</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>🌍 Research Interests & Vision</h2>
+      <span class="pill">GIS</span><span class="pill">Remote Sensing</span><span class="pill">GeoAI</span><span class="pill">Intelligent Transportation</span><span class="pill">Environmental Management</span>
+      <p style="margin-top:8px;">Vision: Build scalable digital ecosystems that connect mobility, education, and student innovation across African universities.</p>
     </div>
   </div>
 
+  <!-- CONNECT -->
   <div id="page-connect" class="container hidden">
     <div class="card">
+      <h2>🎥 TRAPHSE Live Learning Rooms</h2>
+      <p style="margin-bottom:8px;">Join a live video/audio study room instantly (powered by Jitsi, no login needed).</p>
+      <input id="roomName" placeholder="Room name (e.g. GIS-Class-101)" />
+      <button class="success" style="width:100%;margin-bottom:8px;" onclick="joinJitsi()">Join Live Room</button>
+      <div id="jitsiWrap"></div>
+    </div>
+    <div class="card">
       <h2>💬 TRAPHSE Connect</h2>
-      <p>Student community, live learning rooms, forums and private chat will be enabled in Phase 3 (requires secure login and WebRTC/Jitsi keys).</p>
+      <p>Student community, private chat, and full forum will be enabled in Phase 3 (requires secure student login & database rules).</p>
+      <h3>Planned Forum Categories</h3>
+      <span class="pill">Geography</span><span class="pill">GIS & Remote Sensing</span><span class="pill">Academic Help</span><span class="pill">CWA & Results</span><span class="pill">Scholarships</span><span class="pill">Campus Life</span>
     </div>
     <div class="card">
       <h2>📅 Events & Opportunities</h2>
-      <p>Scholarships, internships, seminars and campus events will be added in Phase 3.</p>
+      <ul>
+        <li>Scholarships & internships announcements</li>
+        <li>Departmental seminars & workshops</li>
+        <li>NASA Space Apps & innovation challenges</li>
+        <li>Career development programmes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>📝 Feedback Centre (Saved on Device)</h2>
+      <textarea id="feedbackText" rows="3" placeholder="Share transport or academic feedback..."></textarea>
+      <button class="primary" style="width:100%;" onclick="saveFeedback()">Submit Feedback</button>
+      <p id="feedbackMsg" style="margin-top:8px;font-size:13px;"></p>
     </div>
   </div>
 
@@ -185,13 +293,64 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let map, marker = null, watchId = null, sharing = false;
+    let map, marker = null, watchId = null, sharing = false, lastUpdate = 0, offlineTimer = null;
+    let tileLayer = null;
+
+    const CAMPUS_STOPS = [
+      { name: "Unity Hall", lat: 6.6745, lng: -1.5690 },
+      { name: "Independence Hall", lat: 6.6728, lng: -1.5735 },
+      { name: "Republic Hall", lat: 6.6765, lng: -1.5675 },
+      { name: "Africa Hall", lat: 6.6710, lng: -1.5720 },
+      { name: "Commercial Area", lat: 6.6750, lng: -1.5708 },
+      { name: "Conti Roundabout", lat: 6.6732, lng: -1.5710 },
+      { name: "Main Gate", lat: 6.6685, lng: -1.5665 },
+      { name: "Tech Junction", lat: 6.6780, lng: -1.5685 },
+      { name: "Academic Area", lat: 6.6720, lng: -1.5740 }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+    window.showToast = showToast;
 
     function initMap() {
       if (map) return;
       map = L.map('map').setView([6.6732, -1.5710], 15);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap'
+      }).addTo(map);
+
+      CAMPUS_STOPS.forEach(s => {
+        L.circleMarker([s.lat, s.lng], {
+          radius: 6, color: "#f59e0b", fillColor: "#f59e0b", fillOpacity: 0.9
+        }).addTo(map).bindPopup("📍 " + s.name);
+      });
+
+      const list = document.getElementById('stopsList');
+      if (list) {
+        list.innerHTML = '';
+        CAMPUS_STOPS.forEach(s => {
+          const b = document.createElement('button');
+          b.className = 'primary';
+          b.style.fontSize = '12px';
+          b.textContent = s.name;
+          b.onclick = () => map.setView([s.lat, s.lng], 17);
+          list.appendChild(b);
+        });
+      }
+    }
+
+    function switchMapTiles(dark) {
+      if (!map || !tileLayer) return;
+      map.removeLayer(tileLayer);
+      const url = dark
+        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+        : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+      tileLayer = L.tileLayer(url, {
+        attribution: dark ? '© CARTO' : '© OpenStreetMap'
       }).addTo(map);
     }
 
@@ -204,13 +363,14 @@
         initMap();
         setTimeout(() => map && map.invalidateSize(), 200);
       }
+      if (page === 'academics') renderHistory();
     };
 
     window.login = async () => {
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
-      try { await signInWithEmailAndPassword(auth, email, password); }
-      catch (e) { alert("Login failed: " + e.message); }
+      try { await signInWithEmailAndPassword(auth, email, password); showToast("✅ Driver logged in"); }
+      catch (e) { showToast("❌ Login failed: " + e.message); }
     };
 
     window.logout = async () => {
@@ -228,21 +388,34 @@
 
     window.toggleSharing = () => { sharing ? stopSharing() : startSharing(); };
 
+    function nearestStop(lat, lng) {
+      let best = null, minDist = Infinity;
+      CAMPUS_STOPS.forEach(s => {
+        const d = map.distance([lat, lng], [s.lat, s.lng]);
+        if (d < minDist) { minDist = d; best = s; }
+      });
+      return { stop: best, dist: Math.round(minDist) };
+    }
+
     function startSharing() {
-      if (!navigator.geolocation) return alert("GPS not supported");
+      if (!navigator.geolocation) return showToast("GPS not supported");
       sharing = true;
       document.getElementById('shareBtn').textContent = "Stop Sharing";
       document.getElementById('shareBtn').className = "danger";
       document.getElementById('shareBtn').style.width = "100%";
       watchId = navigator.geolocation.watchPosition(async (pos) => {
-        const { latitude, longitude, speed, heading } = pos.coords;
+        const { latitude, longitude, speed, heading, accuracy } = pos.coords;
+        lastUpdate = Date.now();
         await setDoc(doc(db, "shuttles", "shuttle-1"), {
           lat: latitude, lng: longitude,
           speed: speed || 0, heading: heading || 0,
+          accuracy: Math.round(accuracy || 0),
           updatedAt: serverTimestamp()
         });
-        updateMap(latitude, longitude);
-      }, (err) => alert("GPS error: " + err.message), {
+        updateMap(latitude, longitude, heading || 0);
+        document.getElementById('gpsInfo').textContent =
+          `Accuracy: ±${Math.round(accuracy)}m | Speed: ${Math.round((speed || 0) * 3.6)} km/h`;
+      }, (err) => showToast("GPS error: " + err.message), {
         enableHighAccuracy: true, maximumAge: 2000, timeout: 10000
       });
     }
@@ -261,23 +434,44 @@
 
     function listenToShuttle() {
       const status = document.getElementById('riderStatus');
+      const stopInfo = document.getElementById('stopInfo');
+      if (offlineTimer) clearInterval(offlineTimer);
+
       onSnapshot(doc(db, "shuttles", "shuttle-1"), (snap) => {
         if (snap.exists()) {
           const data = snap.data();
-          updateMap(data.lat, data.lng);
+          lastUpdate = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : Date.now();
+          updateMap(data.lat, data.lng, data.heading || 0);
           map.setView([data.lat, data.lng], 16);
-          status.textContent = `Shuttle live. Speed: ${Math.round((data.speed || 0) * 3.6)} km/h`;
+          const kmh = Math.round((data.speed || 0) * 3.6);
+          const near = nearestStop(data.lat, data.lng);
+          const etaSec = kmh > 3 ? Math.round((near.dist / (kmh / 3.6))) : null;
+          status.textContent = `🚌 Live | ${kmh} km/h | ±${data.accuracy || 0}m`;
+          if (near.stop && stopInfo) {
+            stopInfo.style.display = 'block';
+            stopInfo.innerHTML = `📍 Nearest: <strong>${near.stop.name}</strong> (${near.dist}m)` +
+              (etaSec !== null ? ` • ETA ~${etaSec}s at current speed` : '');
+          }
         } else {
           status.textContent = "Waiting for driver to start sharing...";
         }
       });
+
+      offlineTimer = setInterval(() => {
+        if (lastUpdate && Date.now() - lastUpdate > 45000) {
+          status.textContent = "⚠️ Shuttle signal disconnected (>45s ago)";
+        }
+      }, 5000);
     }
 
-    function updateMap(lat, lng) {
+    function updateMap(lat, lng, heading) {
+      const iconHtml = `<div class="shuttle-icon" style="transform:rotate(${Math.round(heading || 0)}deg)">🚌</div>`;
+      const icon = L.divIcon({ html: iconHtml, className: '', iconSize: [26, 26] });
       if (!marker) {
-        marker = L.marker([lat, lng]).addTo(map).bindPopup("🚌 Shuttle").openPopup();
+        marker = L.marker([lat, lng], { icon }).addTo(map).bindPopup("🚌 Live Shuttle").openPopup();
       } else {
         marker.setLatLng([lat, lng]);
+        marker.setIcon(icon);
       }
     }
 
@@ -308,6 +502,9 @@
     window.updateCourse = (i, field, val) => {
       courses[i][field] = field === 'code' ? val : Number(val);
     };
+
+    let lastTotalCredits = 0, lastTotalWeighted = 0, lastCWA = 0;
+
     window.calculateCWA = () => {
       const prevCredits = Number(document.getElementById('prevCredits').value) || 0;
       const prevMarks = Number(document.getElementById('prevMarks').value) || 0;
@@ -319,9 +516,70 @@
       const totalCredits = prevCredits + semCredits;
       const totalWeighted = prevMarks + semWeighted;
       const cwa = totalCredits > 0 ? (totalWeighted / totalCredits).toFixed(2) : '0.00';
+      lastTotalCredits = totalCredits;
+      lastTotalWeighted = totalWeighted;
+      lastCWA = Number(cwa);
       document.getElementById('cwaResult').textContent = `Your CWA: ${cwa}% (Total Credits: ${totalCredits})`;
+
+      const hist = JSON.parse(localStorage.getItem('traphse_cwa_history') || '[]');
+      hist.push({ cwa: Number(cwa), credits: totalCredits, date: new Date().toLocaleString() });
+      localStorage.setItem('traphse_cwa_history', JSON.stringify(hist.slice(-10)));
+      renderHistory();
+      showToast("✅ CWA calculated & saved");
     };
+
+    function renderHistory() {
+      const box = document.getElementById('cwaHistory');
+      if (!box) return;
+      const hist = JSON.parse(localStorage.getItem('traphse_cwa_history') || '[]');
+      if (!hist.length) { box.textContent = "No saved calculations yet."; return; }
+      box.innerHTML = hist.map(h => `• <strong>${h.cwa}%</strong> (${h.credits} credits) — ${h.date}`).join('<br>');
+    }
+
+    window.calculateTargetCWA = () => {
+      const target = Number(document.getElementById('targetCWA').value);
+      const nextCred = Number(document.getElementById('nextCredits').value);
+      if (!target || !nextCred) return showToast("Enter target CWA and next credits");
+      const newTotalCred = lastTotalCredits + nextCred;
+      const neededTotalWeighted = target * newTotalCred;
+      const neededSemWeighted = neededTotalWeighted - lastTotalWeighted;
+      const neededAvg = neededSemWeighted / nextCred;
+      document.getElementById('targetResult').textContent =
+        `You need an average of ${neededAvg.toFixed(2)}% next semester to reach ${target}% CWA.`;
+    };
+
+    window.joinJitsi = () => {
+      const room = (document.getElementById('roomName').value || 'TRAPHSE-Study-Room').trim();
+      document.getElementById('jitsiWrap').innerHTML =
+        `<iframe class="jitsi" src="https://meet.jit.si/${encodeURIComponent(room)}" allow="camera; microphone; fullscreen; display-capture"></iframe>`;
+      showToast("🎥 Joined room: " + room);
+    };
+
+    window.toggleTheme = () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('traphse_theme', isDark ? 'dark' : 'light');
+      switchMapTiles(isDark);
+    };
+    if (localStorage.getItem('traphse_theme') === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('themeBtn').textContent = '☀️';
+    }
+
+    window.saveFeedback = () => {
+      const txt = document.getElementById('feedbackText').value.trim();
+      if (!txt) return showToast("Write feedback first");
+      const list = JSON.parse(localStorage.getItem('traphse_feedback') || '[]');
+      list.push({ text: txt, date: new Date().toISOString() });
+      localStorage.setItem('traphse_feedback', JSON.stringify(list));
+      document.getElementById('feedbackText').value = '';
+      document.getElementById('feedbackMsg').textContent = '✅ Feedback saved on this device.';
+      showToast("✅ Feedback saved");
+    };
+
     renderCourses();
+    renderHistory();
   </script>
 </body>
 </html>
