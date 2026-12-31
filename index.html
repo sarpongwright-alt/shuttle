@@ -3,45 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRAPHSE Shuttle Tracker</title>
+  <title>TRAPHSE — Smart Campus Ecosystem 4.0</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; }
-    header { background: #1e293b; padding: 14px; text-align: center; font-weight: bold; font-size: 18px; border-bottom: 1px solid #334155; }
-    #map { height: 55vh; width: 100%; }
-    .panel { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    button { padding: 12px; border: none; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --gold: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: white; padding: 18px 16px; text-align: center;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    header h1 { font-size: 18px; letter-spacing: 0.5px; }
+    header p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .container { padding: 14px; max-width: 900px; margin: auto; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 16px; margin-bottom: 10px; color: var(--navy); }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    button {
+      padding: 11px; border: none; border-radius: 8px;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+    }
     .primary { background: #3b82f6; color: white; }
     .danger { background: #ef4444; color: white; }
     .success { background: #22c55e; color: white; }
-    input { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: white; }
-    .status { font-size: 13px; color: #94a3b8; text-align: center; }
+    .gold { background: var(--gold); color: #0f172a; }
+    input, select {
+      padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: white; color: var(--text); width: 100%; margin-bottom: 8px;
+    }
     .hidden { display: none; }
+    #map { height: 300px; width: 100%; border-radius: 12px; margin-bottom: 10px; }
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--navy); display: flex; justify-content: space-around;
+      padding: 10px 4px; z-index: 2000;
+    }
+    nav.bottom button {
+      background: transparent; color: #94a3b8; font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    nav.bottom button.active { color: var(--gold); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .founder-img {
+      width: 100%; max-height: 260px; object-fit: cover;
+      border-radius: 12px; margin-bottom: 8px; background: #e2e8f0;
+    }
+    .badge {
+      display: inline-block; background: #fef3c7; color: #92400e;
+      font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 600;
+    }
   </style>
 </head>
 <body>
-  <header>🚌 TRAPHSE Shuttle Tracker</header>
+  <header>
+    <h1>🚌 TRAPHSE</h1>
+    <p>Connecting Mobility, Education, Technology & Student Innovation</p>
+  </header>
 
-  <div id="map"></div>
-
-  <div id="loginPanel" class="panel">
-    <p class="status">Driver login required to share location</p>
-    <input id="email" type="email" placeholder="Driver email" />
-    <input id="password" type="password" placeholder="Password" />
-    <button class="primary" onclick="login()">Login as Driver</button>
-    <button class="success" onclick="startRiderView()">View as Rider (No login)</button>
+  <div id="page-home" class="container">
+    <div class="card">
+      <h2>Welcome to TRAPHSE 4.0</h2>
+      <p>Your KNUST digital campus ecosystem — live shuttle tracking, academic tools, student community and founder portfolio.</p>
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="gold" onclick="go('tracker')">🚌 Shuttle Tracker</button>
+        <button class="success" onclick="go('academics')">🎓 Academic Centre</button>
+        <button class="primary" onclick="go('founder')">👤 Founder</button>
+        <button class="primary" onclick="go('connect')">💬 Connect</button>
+      </div>
+    </div>
+    <div class="card">
+      <span class="badge">Phase 1 Live</span>
+      <h2 style="margin-top:8px;">What's Working Now</h2>
+      <p>✅ Live GPS Shuttle Tracker<br>✅ KNUST CWA Calculator<br>✅ Founder Profile<br>✅ Module Navigation</p>
+    </div>
   </div>
 
-  <div id="driverPanel" class="panel hidden">
-    <button id="shareBtn" class="primary" onclick="toggleSharing()">Start Sharing Location</button>
-    <button class="danger" onclick="logout()">Logout</button>
+  <div id="page-tracker" class="container hidden">
+    <div class="card">
+      <h2>🚌 Live Shuttle Tracker</h2>
+      <div id="map"></div>
+      <div id="loginPanel">
+        <input id="email" type="email" placeholder="Driver email" />
+        <input id="password" type="password" placeholder="Password" />
+        <button class="primary" style="width:100%;margin-bottom:8px;" onclick="login()">Login as Driver</button>
+        <button class="success" style="width:100%;" onclick="startRiderView()">View as Rider (No login)</button>
+      </div>
+      <div id="driverPanel" class="hidden">
+        <button id="shareBtn" class="primary" style="width:100%;margin-bottom:8px;" onclick="toggleSharing()">Start Sharing Location</button>
+        <button class="danger" style="width:100%;" onclick="logout()">Logout</button>
+      </div>
+      <div id="riderPanel" class="hidden">
+        <p id="riderStatus" style="text-align:center;margin-top:8px;color:var(--muted);">Waiting for shuttle location...</p>
+        <button class="danger" style="width:100%;margin-top:8px;" onclick="location.reload()">Back</button>
+      </div>
+    </div>
   </div>
 
-  <div id="riderPanel" class="panel hidden">
-    <p class="status" id="riderStatus">Waiting for shuttle location...</p>
-    <button class="danger" onclick="location.reload()">Back</button>
+  <div id="page-academics" class="container hidden">
+    <div class="card">
+      <h2>🎓 KNUST CWA Calculator</h2>
+      <p style="margin-bottom:10px;">Enter your course marks (KNUST uses Cumulative Weighted Average, not GPA).</p>
+      <div id="courseList"></div>
+      <button class="success" style="width:100%;margin-bottom:8px;" onclick="addCourse()">+ Add Course</button>
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input id="prevCredits" type="number" placeholder="Prev. Credits" />
+        <input id="prevMarks" type="number" placeholder="Prev. Weighted Marks" />
+      </div>
+      <button class="gold" style="width:100%;margin-bottom:8px;" onclick="calculateCWA()">Calculate CWA</button>
+      <div id="cwaResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
+    </div>
+    <div class="card">
+      <h2>Department & Regulations</h2>
+      <p>Official KNUST Geography & Rural Development data, academic regulations, and learning resources will be added in Phase 2 after verification from <strong>geography.knust.edu.gh</strong>.</p>
+    </div>
   </div>
+
+  <div id="page-founder" class="container hidden">
+    <div class="card">
+      <h2>👤 Wright Kenneth Sarpong</h2>
+      <p><strong>Founder & Developer of TRAPHSE</strong></p>
+      <p>BA Geography and Rural Development — KNUST | GIS & Remote Sensing Specialist</p>
+      <p style="margin-top:8px;">Team Owner & Lead — NASA Space Apps Challenge 2026 | GEOSA KNUST Leader | Yomi Ghana Campus Ambassador.</p>
+      <div style="margin-top:12px;border:1px dashed #cbd5e1;padding:14px;border-radius:10px;text-align:center;color:var(--muted);font-size:13px;">
+        📸 Upload your two real photos to the GitHub repo as <strong>founder1.jpg</strong> and <strong>founder2.jpg</strong>.
+      </div>
+      <img src="founder1.jpg" class="founder-img" alt="Founder" style="margin-top:12px;" onerror="this.style.display='none'">
+      <img src="founder2.jpg" class="founder-img" alt="Founder at KNUST" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div id="page-connect" class="container hidden">
+    <div class="card">
+      <h2>💬 TRAPHSE Connect</h2>
+      <p>Student community, live learning rooms, forums and private chat will be enabled in Phase 3 (requires secure login and WebRTC/Jitsi keys).</p>
+    </div>
+    <div class="card">
+      <h2>📅 Events & Opportunities</h2>
+      <p>Scholarships, internships, seminars and campus events will be added in Phase 3.</p>
+    </div>
+  </div>
+
+  <nav class="bottom">
+    <button id="nav-home" class="active" onclick="go('home')">🏠<span>Home</span></button>
+    <button id="nav-tracker" onclick="go('tracker')">🚌<span>Tracker</span></button>
+    <button id="nav-academics" onclick="go('academics')">🎓<span>Academics</span></button>
+    <button id="nav-founder" onclick="go('founder')">👤<span>Founder</span></button>
+    <button id="nav-connect" onclick="go('connect')">💬<span>Connect</span></button>
+  </nav>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="module">
@@ -63,23 +185,32 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const map = L.map('map').setView([5.6037, -0.1870], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap'
-    }).addTo(map);
+    let map, marker = null, watchId = null, sharing = false;
 
-    let marker = null;
-    let watchId = null;
-    let sharing = false;
+    function initMap() {
+      if (map) return;
+      map = L.map('map').setView([6.6732, -1.5710], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+    }
+
+    window.go = (page) => {
+      ['home','tracker','academics','founder','connect'].forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('hidden', p !== page);
+        document.getElementById('nav-' + p).classList.toggle('active', p === page);
+      });
+      if (page === 'tracker') {
+        initMap();
+        setTimeout(() => map && map.invalidateSize(), 200);
+      }
+    };
 
     window.login = async () => {
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (e) {
-        alert("Login failed: " + e.message);
-      }
+      try { await signInWithEmailAndPassword(auth, email, password); }
+      catch (e) { alert("Login failed: " + e.message); }
     };
 
     window.logout = async () => {
@@ -89,36 +220,30 @@
     };
 
     window.startRiderView = () => {
+      initMap();
       document.getElementById('loginPanel').classList.add('hidden');
       document.getElementById('riderPanel').classList.remove('hidden');
       listenToShuttle();
     };
 
-    window.toggleSharing = () => {
-      if (sharing) stopSharing();
-      else startSharing();
-    };
+    window.toggleSharing = () => { sharing ? stopSharing() : startSharing(); };
 
     function startSharing() {
       if (!navigator.geolocation) return alert("GPS not supported");
       sharing = true;
       document.getElementById('shareBtn').textContent = "Stop Sharing";
       document.getElementById('shareBtn').className = "danger";
-
+      document.getElementById('shareBtn').style.width = "100%";
       watchId = navigator.geolocation.watchPosition(async (pos) => {
         const { latitude, longitude, speed, heading } = pos.coords;
         await setDoc(doc(db, "shuttles", "shuttle-1"), {
-          lat: latitude,
-          lng: longitude,
-          speed: speed || 0,
-          heading: heading || 0,
+          lat: latitude, lng: longitude,
+          speed: speed || 0, heading: heading || 0,
           updatedAt: serverTimestamp()
         });
-        updateMap(latitude, longitude, "🚌 Shuttle (Live)");
+        updateMap(latitude, longitude);
       }, (err) => alert("GPS error: " + err.message), {
-        enableHighAccuracy: true,
-        maximumAge: 2000,
-        timeout: 10000
+        enableHighAccuracy: true, maximumAge: 2000, timeout: 10000
       });
     }
 
@@ -130,6 +255,7 @@
       if (btn) {
         btn.textContent = "Start Sharing Location";
         btn.className = "primary";
+        btn.style.width = "100%";
       }
     }
 
@@ -138,18 +264,18 @@
       onSnapshot(doc(db, "shuttles", "shuttle-1"), (snap) => {
         if (snap.exists()) {
           const data = snap.data();
-          updateMap(data.lat, data.lng, "🚌 Shuttle");
-          map.setView([data.lat, data.lng], 15);
-          status.textContent = `Live location updated. Speed: ${Math.round((data.speed || 0) * 3.6)} km/h`;
+          updateMap(data.lat, data.lng);
+          map.setView([data.lat, data.lng], 16);
+          status.textContent = `Shuttle live. Speed: ${Math.round((data.speed || 0) * 3.6)} km/h`;
         } else {
           status.textContent = "Waiting for driver to start sharing...";
         }
       });
     }
 
-    function updateMap(lat, lng, label) {
+    function updateMap(lat, lng) {
       if (!marker) {
-        marker = L.marker([lat, lng]).addTo(map).bindPopup(label).openPopup();
+        marker = L.marker([lat, lng]).addTo(map).bindPopup("🚌 Shuttle").openPopup();
       } else {
         marker.setLatLng([lat, lng]);
       }
@@ -160,9 +286,42 @@
         document.getElementById('loginPanel').classList.add('hidden');
         document.getElementById('riderPanel').classList.add('hidden');
         document.getElementById('driverPanel').classList.remove('hidden');
+        initMap();
         listenToShuttle();
       }
     });
+
+    let courses = [{ code: '', credit: 3, mark: 0 }];
+    function renderCourses() {
+      const container = document.getElementById('courseList');
+      container.innerHTML = '';
+      courses.forEach((c, i) => {
+        container.innerHTML += `
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <input placeholder="Code" value="${c.code}" onchange="updateCourse(${i},'code',this.value)" style="margin:0;" />
+            <input type="number" placeholder="Credit" value="${c.credit}" onchange="updateCourse(${i},'credit',this.value)" style="margin:0;width:80px;" />
+            <input type="number" placeholder="Mark %" value="${c.mark}" onchange="updateCourse(${i},'mark',this.value)" style="margin:0;width:90px;" />
+          </div>`;
+      });
+    }
+    window.addCourse = () => { courses.push({ code: '', credit: 3, mark: 0 }); renderCourses(); };
+    window.updateCourse = (i, field, val) => {
+      courses[i][field] = field === 'code' ? val : Number(val);
+    };
+    window.calculateCWA = () => {
+      const prevCredits = Number(document.getElementById('prevCredits').value) || 0;
+      const prevMarks = Number(document.getElementById('prevMarks').value) || 0;
+      let semCredits = 0, semWeighted = 0;
+      courses.forEach(c => {
+        semCredits += c.credit;
+        semWeighted += c.credit * c.mark;
+      });
+      const totalCredits = prevCredits + semCredits;
+      const totalWeighted = prevMarks + semWeighted;
+      const cwa = totalCredits > 0 ? (totalWeighted / totalCredits).toFixed(2) : '0.00';
+      document.getElementById('cwaResult').textContent = `Your CWA: ${cwa}% (Total Credits: ${totalCredits})`;
+    };
+    renderCourses();
   </script>
 </body>
 </html>
