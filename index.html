@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAPHSE Shuttle Tracker</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; }
+    header { background: #1e293b; padding: 14px; text-align: center; font-weight: bold; font-size: 18px; border-bottom: 1px solid #334155; }
+    #map { height: 55vh; width: 100%; }
+    .panel { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    button { padding: 12px; border: none; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
+    .primary { background: #3b82f6; color: white; }
+    .danger { background: #ef4444; color: white; }
+    .success { background: #22c55e; color: white; }
+    input { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: white; }
+    .status { font-size: 13px; color: #94a3b8; text-align: center; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>🚌 TRAPHSE Shuttle Tracker</header>
+
+  <div id="map"></div>
+
+  <div id="loginPanel" class="panel">
+    <p class="status">Driver login required to share location</p>
+    <input id="email" type="email" placeholder="Driver email" />
+    <input id="password" type="password" placeholder="Password" />
+    <button class="primary" onclick="login()">Login as Driver</button>
+    <button class="success" onclick="startRiderView()">View as Rider (No login)</button>
+  </div>
+
+  <div id="driverPanel" class="panel hidden">
+    <button id="shareBtn" class="primary" onclick="toggleSharing()">Start Sharing Location</button>
+    <button class="danger" onclick="logout()">Logout</button>
+  </div>
+
+  <div id="riderPanel" class="panel hidden">
+    <p class="status" id="riderStatus">Waiting for shuttle location...</p>
+    <button class="danger" onclick="location.reload()">Back</button>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCxTZU5nVsuXS0lKmSRGTT5fbLbSLb5uKU",
+      authDomain: "traphse-shuttle-tracker.firebaseapp.com",
+      projectId: "traphse-shuttle-tracker",
+      storageBucket: "traphse-shuttle-tracker.firebasestorage.app",
+      messagingSenderId: "1018790098471",
+      appId: "1:1018790098471:web:bd9e733bd83ba990458002",
+      measurementId: "G-G7V6DL9MK1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const map = L.map('map').setView([5.6037, -0.1870], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    let marker = null;
+    let watchId = null;
+    let sharing = false;
+
+    window.login = async () => {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (e) {
+        alert("Login failed: " + e.message);
+      }
+    };
+
+    window.logout = async () => {
+      stopSharing();
+      await signOut(auth);
+      location.reload();
+    };
+
+    window.startRiderView = () => {
+      document.getElementById('loginPanel').classList.add('hidden');
+      document.getElementById('riderPanel').classList.remove('hidden');
+      listenToShuttle();
+    };
+
+    window.toggleSharing = () => {
+      if (sharing) stopSharing();
+      else startSharing();
+    };
+
+    function startSharing() {
+      if (!navigator.geolocation) return alert("GPS not supported");
+      sharing = true;
+      document.getElementById('shareBtn').textContent = "Stop Sharing";
+      document.getElementById('shareBtn').className = "danger";
+
+      watchId = navigator.geolocation.watchPosition(async (pos) => {
+        const { latitude, longitude, speed, heading } = pos.coords;
+        await setDoc(doc(db, "shuttles", "shuttle-1"), {
+          lat: latitude,
+          lng: longitude,
+          speed: speed || 0,
+          heading: heading || 0,
+          updatedAt: serverTimestamp()
+        });
+        updateMap(latitude, longitude, "🚌 Shuttle (Live)");
+      }, (err) => alert("GPS error: " + err.message), {
+        enableHighAccuracy: true,
+        maximumAge: 2000,
+        timeout: 10000
+      });
+    }
+
+    function stopSharing() {
+      sharing = false;
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      const btn = document.getElementById('shareBtn');
+      if (btn) {
+        btn.textContent = "Start Sharing Location";
+        btn.className = "primary";
+      }
+    }
+
+    function listenToShuttle() {
+      const status = document.getElementById('riderStatus');
+      onSnapshot(doc(db, "shuttles", "shuttle-1"), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          updateMap(data.lat, data.lng, "🚌 Shuttle");
+          map.setView([data.lat, data.lng], 15);
+          status.textContent = `Live location updated. Speed: ${Math.round((data.speed || 0) * 3.6)} km/h`;
+        } else {
+          status.textContent = "Waiting for driver to start sharing...";
+        }
+      });
+    }
+
+    function updateMap(lat, lng, label) {
+      if (!marker) {
+        marker = L.marker([lat, lng]).addTo(map).bindPopup(label).openPopup();
+      } else {
+        marker.setLatLng([lat, lng]);
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('loginPanel').classList.add('hidden');
+        document.getElementById('riderPanel').classList.add('hidden');
+        document.getElementById('driverPanel').classList.remove('hidden');
+        listenToShuttle();
+      }
+    });
+  </script>
+</body>
+</html>
