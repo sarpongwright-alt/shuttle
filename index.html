@@ -108,7 +108,6 @@
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
   </header>
 
-  <!-- HOME -->
   <div id="page-home" class="container">
     <div class="card">
       <span class="badge">Ecosystem 4.0</span>
@@ -123,11 +122,10 @@
     </div>
     <div class="card">
       <h2>What's Working Now</h2>
-      <p>✅ Live GPS Shuttle Tracker + KNUST Stops & ETA<br>✅ KNUST CWA + Target CWA Calculator<br>✅ Founder Portfolio<br>✅ Live Learning Rooms (Jitsi)<br>✅ Installable PWA + Dark Mode</p>
+      <p>✅ Live GPS Shuttle Tracker + KNUST Stops & ETA<br>✅ KNUST CWA + Target CWA Calculator<br>✅ Founder Portfolio<br>✅ Study Music + Motivation Hub<br>✅ Live Video Conferencing (Jitsi)<br>✅ Live Student Forum (Firestore)<br>✅ Installable PWA + Dark Mode</p>
     </div>
   </div>
 
-  <!-- TRACKER -->
   <div id="page-tracker" class="container hidden">
     <div class="card">
       <h2>🚌 Live Shuttle Tracker</h2>
@@ -155,129 +153,152 @@
       <div id="stopsList" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
     </div>
   </div>
+<div id="page-academics" class="container hidden">
+  <div class="card">
+    <h2>🎓 KNUST CWA Calculator</h2>
+    <p style="margin-bottom:10px;">Enter course marks (KNUST uses Cumulative Weighted Average, not GPA).</p>
+    <div id="courseList"></div>
+    <button class="success" style="width:100%;margin-bottom:8px;" onclick="addCourse()">+ Add Course</button>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <input id="prevCredits" type="number" placeholder="Prev. Credits" />
+      <input id="prevMarks" type="number" placeholder="Prev. Weighted Marks" />
+    </div>
+    <button class="gold" style="width:100%;margin-bottom:8px;" onclick="calculateCWA()">Calculate CWA & Save History</button>
+    <div id="cwaResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Target CWA Calculator</h2>
+    <p style="margin-bottom:8px;">Find out what average mark you need next semester to reach your target CWA.</p>
+    <input id="targetCWA" type="number" placeholder="Target CWA (e.g. 75)" />
+    <input id="nextCredits" type="number" placeholder="Next Semester Credits (e.g. 18)" />
+    <button class="primary" style="width:100%;" onclick="calculateTargetCWA()">Calculate Needed Average</button>
+    <div id="targetResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
+  </div>
+  <div class="card">
+    <h2>📈 Saved CWA History (This Device)</h2>
+    <div id="cwaHistory" style="font-size:13px;color:var(--muted);">No saved calculations yet.</div>
+  </div>
+  <div class="card">
+    <h2>🏛️ Geography & Rural Development (KNUST)</h2>
+    <p>Official departmental information, lecturer profiles, and programmes from <strong>geography.knust.edu.gh</strong> will be linked here after verification.</p>
+    <h3>Academic Levels</h3>
+    <span class="pill">Level 100</span><span class="pill">Level 200</span><span class="pill">Level 300</span><span class="pill">Level 400</span>
+    <h3>GIS & Remote Sensing Learning Centre</h3>
+    <p>QGIS, ArcGIS, Cartography, Spatial Analysis, Google Earth Engine, GeoAI and Dissertation resources will be added in Phase 2.</p>
+  </div>
+  <div class="card">
+    <h2>📘 University Regulations Summary</h2>
+    <ul>
+      <li>CWA calculation rules & academic probation</li>
+      <li>Examination regulations & attendance</li>
+      <li>Trailed courses & supplementary exams</li>
+      <li>Graduation requirements</li>
+    </ul>
+    <p style="margin-top:8px;font-size:12px;">Always confirm with official KNUST student handbook.</p>
+  </div>
+</div>
 
-  <!-- ACADEMICS -->
-  <div id="page-academics" class="container hidden">
-    <div class="card">
-      <h2>🎓 KNUST CWA Calculator</h2>
-      <p style="margin-bottom:10px;">Enter course marks (KNUST uses Cumulative Weighted Average, not GPA).</p>
-      <div id="courseList"></div>
-      <button class="success" style="width:100%;margin-bottom:8px;" onclick="addCourse()">+ Add Course</button>
-      <div style="display:flex;gap:8px;margin-bottom:8px;">
-        <input id="prevCredits" type="number" placeholder="Prev. Credits" />
-        <input id="prevMarks" type="number" placeholder="Prev. Weighted Marks" />
-      </div>
-      <button class="gold" style="width:100%;margin-bottom:8px;" onclick="calculateCWA()">Calculate CWA & Save History</button>
-      <div id="cwaResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
+<div id="page-founder" class="container hidden">
+  <div class="card">
+    <h2>👤 Wright Kenneth Sarpong</h2>
+    <p><strong>Founder & Developer of TRAPHSE</strong></p>
+    <p>BA Geography and Rural Development — KNUST | GIS & Remote Sensing Specialist</p>
+    <p style="margin-top:8px;">Team Owner & Lead — NASA Space Apps Challenge 2026 | GEOSA KNUST Leader | Yomi Ghana Campus Ambassador.</p>
+    <img src="founder1.jpg" class="founder-img" alt="Founder Portrait" style="margin-top:12px;" onerror="this.style.display='none'">
+    <img src="founder2.jpg" class="founder-img" alt="Founder at KNUST" onerror="this.style.display='none'">
+  </div>
+  <div class="card">
+    <h2>📖 My Story & Academic Journey</h2>
+    <p>Studying BA Geography and Rural Development at KNUST with a specialization in GIS and Remote Sensing. Passionate about solving campus mobility and academic challenges through technology.</p>
+  </div>
+  <div class="card">
+    <h2>🏆 Leadership & Projects</h2>
+    <ul>
+      <li>Founder & Developer — TRAPHSE Shuttle Tracker</li>
+      <li>Team Owner & Lead — NASA Space Apps Challenge 2026</li>
+      <li>GEOSA KNUST Leader (Former Financial Secretary & Head of Research & Career Development)</li>
+      <li>Yomi Ghana Campus Ambassador</li>
+      <li>Youth Member of Parliament for Kumawu, YGI-UNYA Ghana</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>🌍 Research Interests & Vision</h2>
+    <span class="pill">GIS</span><span class="pill">Remote Sensing</span><span class="pill">GeoAI</span><span class="pill">Intelligent Transportation</span><span class="pill">Environmental Management</span>
+    <p style="margin-top:8px;">Vision: Build scalable digital ecosystems that connect mobility, education, and student innovation across African universities.</p>
+  </div>
+</div>
+
+<div id="page-connect" class="container hidden">
+  <div class="card">
+    <h2>🎵 Study Music & Motivation Hub</h2>
+    <p style="margin-bottom:8px;">Listen to focus music while studying and get daily motivation.</p>
+    <audio id="bgMusic" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+    </audio>
+    <button class="gold" style="width:100%;margin-bottom:8px;" onclick="toggleMusic()" id="musicBtn">🎵 Play Study Music</button>
+    <div id="quoteBox" style="padding:12px;border-radius:8px;background:rgba(245,158,11,0.12);color:var(--text);font-size:13px;text-align:center;margin-bottom:8px;">
+      "Success is the sum of small efforts repeated day in and day out."
     </div>
-    <div class="card">
-      <h2>🎯 Target CWA Calculator</h2>
-      <p style="margin-bottom:8px;">Find out what average mark you need next semester to reach your target CWA.</p>
-      <input id="targetCWA" type="number" placeholder="Target CWA (e.g. 75)" />
-      <input id="nextCredits" type="number" placeholder="Next Semester Credits (e.g. 18)" />
-      <button class="primary" style="width:100%;" onclick="calculateTargetCWA()">Calculate Needed Average</button>
-      <div id="targetResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
-    </div>
-    <div class="card">
-      <h2>📈 Saved CWA History (This Device)</h2>
-      <div id="cwaHistory" style="font-size:13px;color:var(--muted);">No saved calculations yet.</div>
-    </div>
-    <div class="card">
-      <h2>🏛️ Geography & Rural Development (KNUST)</h2>
-      <p>Official departmental information, lecturer profiles, and programmes from <strong>geography.knust.edu.gh</strong> will be linked here after verification.</p>
-      <h3>Academic Levels</h3>
-      <span class="pill">Level 100</span><span class="pill">Level 200</span><span class="pill">Level 300</span><span class="pill">Level 400</span>
-      <h3>GIS & Remote Sensing Learning Centre</h3>
-      <p>QGIS, ArcGIS, Cartography, Spatial Analysis, Google Earth Engine, GeoAI and Dissertation resources will be added in Phase 2.</p>
-    </div>
-    <div class="card">
-      <h2>📘 University Regulations Summary</h2>
-      <ul>
-        <li>CWA calculation rules & academic probation</li>
-        <li>Examination regulations & attendance</li>
-        <li>Trailed courses & supplementary exams</li>
-        <li>Graduation requirements</li>
-      </ul>
-      <p style="margin-top:8px;font-size:12px;">Always confirm with official KNUST student handbook.</p>
-    </div>
+    <button class="primary" style="width:100%;" onclick="newQuote()">✨ New Motivation Quote</button>
   </div>
 
-  <!-- FOUNDER -->
-  <div id="page-founder" class="container hidden">
-    <div class="card">
-      <h2>👤 Wright Kenneth Sarpong</h2>
-      <p><strong>Founder & Developer of TRAPHSE</strong></p>
-      <p>BA Geography and Rural Development — KNUST | GIS & Remote Sensing Specialist</p>
-      <p style="margin-top:8px;">Team Owner & Lead — NASA Space Apps Challenge 2026 | GEOSA KNUST Leader | Yomi Ghana Campus Ambassador.</p>
-      <img src="founder1.jpg" class="founder-img" alt="Founder Portrait" style="margin-top:12px;" onerror="this.style.display='none'">
-      <img src="founder2.jpg" class="founder-img" alt="Founder at KNUST" onerror="this.style.display='none'">
+  <div class="card">
+    <h2>📹 Live Video Conferencing & Study Rooms</h2>
+    <p style="margin-bottom:8px;">Start or join a live video class/discussion room instantly (Jitsi).</p>
+    <input id="roomName" placeholder="Room name (e.g. GIS-Class-101)" />
+    <div class="grid-2" style="margin-bottom:8px;">
+      <button class="success" onclick="joinJitsi()">Join Live Room</button>
+      <button class="primary" onclick="quickRoom('TRAPHSE-Study-Room')">Quick Study Room</button>
     </div>
-    <div class="card">
-      <h2>📖 My Story & Academic Journey</h2>
-      <p>Studying BA Geography and Rural Development at KNUST with a specialization in GIS and Remote Sensing. Passionate about solving campus mobility and academic challenges through technology.</p>
-    </div>
-    <div class="card">
-      <h2>🏆 Leadership & Projects</h2>
-      <ul>
-        <li>Founder & Developer — TRAPHSE Shuttle Tracker</li>
-        <li>Team Owner & Lead — NASA Space Apps Challenge 2026</li>
-        <li>GEOSA KNUST Leader (Former Financial Secretary & Head of Research & Career Development)</li>
-        <li>Yomi Ghana Campus Ambassador</li>
-        <li>Youth Member of Parliament for Kumawu, YGI-UNYA Ghana</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>🌍 Research Interests & Vision</h2>
-      <span class="pill">GIS</span><span class="pill">Remote Sensing</span><span class="pill">GeoAI</span><span class="pill">Intelligent Transportation</span><span class="pill">Environmental Management</span>
-      <p style="margin-top:8px;">Vision: Build scalable digital ecosystems that connect mobility, education, and student innovation across African universities.</p>
-    </div>
+    <div id="jitsiWrap"></div>
   </div>
 
-  <!-- CONNECT -->
-  <div id="page-connect" class="container hidden">
-    <div class="card">
-      <h2>🎥 TRAPHSE Live Learning Rooms</h2>
-      <p style="margin-bottom:8px;">Join a live video/audio study room instantly (powered by Jitsi, no login needed).</p>
-      <input id="roomName" placeholder="Room name (e.g. GIS-Class-101)" />
-      <button class="success" style="width:100%;margin-bottom:8px;" onclick="joinJitsi()">Join Live Room</button>
-      <div id="jitsiWrap"></div>
-    </div>
-    <div class="card">
-      <h2>💬 TRAPHSE Connect</h2>
-      <p>Student community, private chat, and full forum will be enabled in Phase 3 (requires secure student login & database rules).</p>
-      <h3>Planned Forum Categories</h3>
-      <span class="pill">Geography</span><span class="pill">GIS & Remote Sensing</span><span class="pill">Academic Help</span><span class="pill">CWA & Results</span><span class="pill">Scholarships</span><span class="pill">Campus Life</span>
-    </div>
-    <div class="card">
-      <h2>📅 Events & Opportunities</h2>
-      <ul>
-        <li>Scholarships & internships announcements</li>
-        <li>Departmental seminars & workshops</li>
-        <li>NASA Space Apps & innovation challenges</li>
-        <li>Career development programmes</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>📝 Feedback Centre (Saved on Device)</h2>
-      <textarea id="feedbackText" rows="3" placeholder="Share transport or academic feedback..."></textarea>
-      <button class="primary" style="width:100%;" onclick="saveFeedback()">Submit Feedback</button>
-      <p id="feedbackMsg" style="margin-top:8px;font-size:13px;"></p>
-    </div>
+  <div class="card">
+    <h2>💬 TRAPHSE Student Forum (Live)</h2>
+    <p style="margin-bottom:8px;">Post questions, share resources, and discuss campus life with other KNUST students.</p>
+    <select id="forumCategory">
+      <option value="Geography">Geography</option>
+      <option value="GIS & Remote Sensing">GIS & Remote Sensing</option>
+      <option value="Academic Help">Academic Help</option>
+      <option value="CWA & Results">CWA & Results</option>
+      <option value="Scholarships">Scholarships</option>
+      <option value="Campus Life">Campus Life</option>
+    </select>
+    <input id="forumName" placeholder="Your name (e.g. Wright)" />
+    <textarea id="forumText" rows="3" placeholder="Write your post..."></textarea>
+    <button class="success" style="width:100%;margin-bottom:10px;" onclick="createForumPost()">Post to Forum</button>
+    <div id="forumPosts" style="font-size:13px;color:var(--muted);">Loading posts...</div>
   </div>
 
-  <nav class="bottom">
-    <button id="nav-home" class="active" onclick="go('home')">🏠<span>Home</span></button>
-    <button id="nav-tracker" onclick="go('tracker')">🚌<span>Tracker</span></button>
-    <button id="nav-academics" onclick="go('academics')">🎓<span>Academics</span></button>
-    <button id="nav-founder" onclick="go('founder')">👤<span>Founder</span></button>
-    <button id="nav-connect" onclick="go('connect')">💬<span>Connect</span></button>
-  </nav>
+  <div class="card">
+    <h2>📅 Events & Opportunities</h2>
+    <ul>
+      <li>Scholarships & internships announcements</li>
+      <li>Departmental seminars & workshops</li>
+      <li>NASA Space Apps & innovation challenges</li>
+      <li>Career development programmes</li>
+    </ul>
+  </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script type="module">
+  <div class="card">
+    <h2>📝 Feedback Centre (Saved on Device)</h2>
+    <textarea id="feedbackText" rows="3" placeholder="Share transport or academic feedback..."></textarea>
+    <button class="primary" style="width:100%;" onclick="saveFeedback()">Submit Feedback</button>
+    <p id="feedbackMsg" style="margin-top:8px;font-size:13px;"></p>
+  </div>
+</div>
+
+<nav class="bottom">
+  <button id="nav-home" class="active" onclick="go('home')">🏠<span>Home</span></button>
+  <button id="nav-tracker" onclick="go('tracker')">🚌<span>Tracker</span></button>
+  <button id="nav-academics" onclick="go('academics')">🎓<span>Academics</span></button>
+  <button id="nav-founder" onclick="go('founder')">👤<span>Founder</span></button>
+  <button id="nav-connect" onclick="go('connect')">💬<span>Connect</span></button>
+</nav>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp, collection, addDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCxTZU5nVsuXS0lKmSRGTT5fbLbSLb5uKU",
@@ -364,6 +385,7 @@
         setTimeout(() => map && map.invalidateSize(), 200);
       }
       if (page === 'academics') renderHistory();
+      if (page === 'connect') listenToForum();
     };
 
     window.login = async () => {
@@ -503,7 +525,7 @@
       courses[i][field] = field === 'code' ? val : Number(val);
     };
 
-    let lastTotalCredits = 0, lastTotalWeighted = 0, lastCWA = 0;
+    let lastTotalCredits = 0, lastTotalWeighted = 0;
 
     window.calculateCWA = () => {
       const prevCredits = Number(document.getElementById('prevCredits').value) || 0;
@@ -518,7 +540,6 @@
       const cwa = totalCredits > 0 ? (totalWeighted / totalCredits).toFixed(2) : '0.00';
       lastTotalCredits = totalCredits;
       lastTotalWeighted = totalWeighted;
-      lastCWA = Number(cwa);
       document.getElementById('cwaResult').textContent = `Your CWA: ${cwa}% (Total Credits: ${totalCredits})`;
 
       const hist = JSON.parse(localStorage.getItem('traphse_cwa_history') || '[]');
@@ -548,12 +569,85 @@
         `You need an average of ${neededAvg.toFixed(2)}% next semester to reach ${target}% CWA.`;
     };
 
+    window.toggleMusic = () => {
+      const m = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+      if (!m || !btn) return;
+      if (m.paused) {
+        m.play();
+        btn.textContent = "⏸ Pause Study Music";
+        showToast("🎵 Study music playing");
+      } else {
+        m.pause();
+        btn.textContent = "🎵 Play Study Music";
+      }
+    };
+
+    const QUOTES = [
+      "Success is the sum of small efforts repeated day in and day out.",
+      "Push yourself, because no one else is going to do it for you.",
+      "Great things never come from comfort zones.",
+      "Dream it. Believe it. Build it.",
+      "Your CWA is built one study session at a time.",
+      "Discipline beats motivation—stay consistent."
+    ];
+    window.newQuote = () => {
+      const box = document.getElementById('quoteBox');
+      if (!box) return;
+      const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+      box.textContent = `"${q}"`;
+    };
+
     window.joinJitsi = () => {
       const room = (document.getElementById('roomName').value || 'TRAPHSE-Study-Room').trim();
       document.getElementById('jitsiWrap').innerHTML =
         `<iframe class="jitsi" src="https://meet.jit.si/${encodeURIComponent(room)}" allow="camera; microphone; fullscreen; display-capture"></iframe>`;
       showToast("🎥 Joined room: " + room);
     };
+
+    window.quickRoom = (room) => {
+      document.getElementById('roomName').value = room;
+      window.joinJitsi();
+    };
+
+    window.createForumPost = async () => {
+      const category = document.getElementById('forumCategory').value;
+      const name = (document.getElementById('forumName').value || 'Anonymous').trim();
+      const text = document.getElementById('forumText').value.trim();
+      if (!text) return showToast("Write something first");
+      try {
+        await addDoc(collection(db, "forum"), {
+          category, name, text, createdAt: serverTimestamp()
+        });
+        document.getElementById('forumText').value = '';
+        showToast("✅ Posted to forum");
+      } catch (e) {
+        showToast("❌ Post failed: " + e.message);
+      }
+    };
+
+    function listenToForum() {
+      const box = document.getElementById('forumPosts');
+      if (!box) return;
+      const q = query(collection(db, "forum"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        if (snap.empty) { box.innerHTML = "No posts yet. Be the first to post!"; return; }
+        box.innerHTML = '';
+        snap.forEach(docSnap => {
+          const d = docSnap.data();
+          const div = document.createElement('div');
+          div.style = "padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--card);";
+          div.innerHTML = `
+            <div style="font-size:11px;color:#3b82f6;font-weight:600;">${d.category || 'General'}</div>
+            <div style="font-weight:600;color:var(--text);margin:2px 0;">${d.name || 'Anonymous'}</div>
+            <div style="color:var(--muted);">${d.text}</div>
+          `;
+          box.appendChild(div);
+        });
+      }, (err) => {
+        box.innerHTML = "Forum error: " + err.message;
+      });
+    }
 
     window.toggleTheme = () => {
       document.body.classList.toggle('dark');
