@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRAPHSE — University Mobility & Intelligence Platform</title>
+  <title>TRAPHSE Shuttle Tracker — Ghana Smart Mobility, Health & AI Ecosystem</title>
   <meta name="google-site-verification" content="EqW_-xunQg_KDfZAfiPo2ialSyX3X2zcsqx9cD_rYsI" />
   <link rel="manifest" href='data:application/manifest+json,{"name":"TRAPHSE","short_name":"TRAPHSE","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#87CEEB"}' />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
@@ -11,17 +11,18 @@
     :root { --primary: #0284c7; --primary-2: #38bdf8; --accent: #f59e0b; --bg: #f0f9ff; --surface: #ffffff; --text: #0f172a; --muted: #64748b; --border: #bae6fd; --nav-bg: #0f172a; --input-bg: #ffffff; --danger: #ef4444; --success: #22c55e; }
     body.dark { --bg: #0b1120; --surface: #111827; --text: #f8fafc; --muted: #94a3b8; --border: #1f2937; --input-bg: #1e293b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 80px; transition: background 0.25s, color 0.25s; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; transition: background 0.25s, color 0.25s; }
     header.topbar { background: linear-gradient(135deg, var(--nav-bg), var(--primary)); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand h1 { font-size: 17px; letter-spacing: 0.4px; }
+    .brand h1 { font-size: 16px; letter-spacing: 0.3px; }
     .brand p { font-size: 11px; color: #e0f2fe; margin-top: 2px; }
-    .top-actions { display: flex; gap: 8px; }
-    .icon-btn { background: rgba(255,255,255,0.18); color: #fff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 15px; cursor: pointer; }
+    .clock-box { font-size: 11px; background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 8px; margin-top: 4px; display: inline-block; }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .icon-btn { background: rgba(255,255,255,0.18); color: #fff; border: none; border-radius: 8px; padding: 7px 9px; font-size: 14px; cursor: pointer; }
     .container { padding: 14px; max-width: 960px; margin: auto; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(2,132,199,0.08); }
     .card h2 { font-size: 16px; margin-bottom: 10px; color: var(--text); }
     .card h3 { font-size: 14px; margin: 10px 0 6px; color: var(--primary); }
-    .card p, .card li { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .card p, .card li { font-size: 13px; color: var(--muted); line-height: 1.5; }
     .card ul { padding-left: 18px; margin-top: 6px; }
     button { padding: 10px; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .primary { background: var(--primary); color: #fff; }
@@ -30,13 +31,13 @@
     .danger { background: var(--danger); color: #fff; }
     .gold { background: var(--accent); color: #0f172a; }
     input, select, textarea { padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); width: 100%; margin-bottom: 8px; font-size: 14px; }
-    .hero { background: linear-gradient(135deg, #0284c7, #38bdf8, #0ea5e9); color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
-    .hero h2 { font-size: 20px; margin-bottom: 6px; }
-    .hero p { font-size: 13px; color: #e0f2fe; margin-bottom: 12px; }
+    .hero { background: linear-gradient(135deg, #0284c7, #38bdf8, #0ea5e9); color: #fff; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    .hero h2 { font-size: 19px; margin-bottom: 6px; }
+    .hero p { font-size: 13px; color: #e0f2fe; margin-bottom: 10px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; }
-    .feature-card h3 { font-size: 14px; margin-bottom: 4px; color: var(--primary); }
-    .feature-card p { font-size: 12px; color: var(--muted); }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; cursor: pointer; }
+    .feature-card h3 { font-size: 13px; margin-bottom: 3px; color: var(--primary); }
+    .feature-card p { font-size: 11px; color: var(--muted); }
     #map { height: 340px; width: 100%; border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
     .map-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .map-modes button { padding: 8px 4px; font-size: 12px; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); }
@@ -44,21 +45,26 @@
     .live-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; border-radius: 10px; background: rgba(2,132,199,0.10); font-size: 12px; margin-bottom: 8px; }
     .status-online { color: var(--success); font-weight: 700; }
     .status-offline { color: var(--danger); font-weight: 700; }
-    .shuttle-marker { font-size: 26px; line-height: 1; transition: transform 0.35s ease; }
-    nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); display: flex; justify-content: space-around; padding: 8px 2px; z-index: 2000; }
-    nav.bottom button { background: transparent; color: #94a3b8; font-size: 9px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; }
+    .shuttle-marker { font-size: 24px; line-height: 1; transition: transform 0.35s ease; }
+    nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); display: flex; justify-content: space-around; padding: 8px 2px; z-index: 2000; overflow-x: auto; }
+    nav.bottom button { background: transparent; color: #94a3b8; font-size: 9px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 5px; min-width: 48px; }
     nav.bottom button.active { color: var(--primary-2); }
     .hidden { display: none; }
     .founder-img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
     iframe.jitsi { width: 100%; height: 320px; border: none; border-radius: 12px; margin-top: 8px; }
-    #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s; max-width: 90%; text-align: center; }
     #toast.show { opacity: 1; }
     .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .theme-card { border: 2px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; font-size: 12px; }
     .theme-card.active { border-color: var(--primary); }
     .swatch { height: 28px; border-radius: 6px; margin-bottom: 6px; }
-    footer.site-footer { background: var(--nav-bg); color: #cbd5e1; padding: 20px 14px; font-size: 12px; margin-top: 20px; text-align: center; }
+    footer.site-footer { background: var(--nav-bg); color: #cbd5e1; padding: 18px 14px; font-size: 12px; margin-top: 20px; text-align: center; }
     footer.site-footer a { color: #7dd3fc; text-decoration: none; margin: 0 4px; }
+    .mic-btn { background: var(--accent); color: #0f172a; border-radius: 50%; width: 42px; height: 42px; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; }
+    .chat-box { height: 280px; overflow-y: auto; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--input-bg); margin-bottom: 8px; font-size: 13px; }
+    .chat-msg { padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; max-width: 88%; }
+    .chat-user { background: var(--primary); color: #fff; margin-left: auto; }
+    .chat-ai { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
   </style>
 </head>
 <body>
@@ -66,99 +72,249 @@
   <header class="topbar">
     <div class="brand">
       <h1>🚌 TRAPHSE</h1>
-      <p>Move Smarter. Stay Informed. Navigate University Life.</p>
+      <p>Ghana Mobility, Health & Intelligence Ecosystem</p>
+      <div class="clock-box" id="ghanaClock">Loading Ghana time...</div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" onclick="go('voice')" title="Voice Search">🎤</button>
+      <button class="icon-btn" onclick="go('kenai')" title="Ken AI">🤖</button>
       <button class="icon-btn" onclick="go('reminders')" title="Reminders">🔔</button>
       <button class="icon-btn" onclick="go('settings')" title="Themes">🎨</button>
-      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Dark/Light">🌙</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
     </div>
   </header>
 
   <div id="page-home" class="container">
     <div class="hero">
-      <h2>Welcome to TRAPHSE 5.0</h2>
-      <p>KNUST University Mobility & Intelligence Platform — live GPS, 2D/3D maps, traffic & flood reporting, hostels, safety awareness & founder profile.</p>
+      <h2>Welcome to TRAPHSE 6.0</h2>
+      <p>Ghana-wide smart shuttle tracking, GPS map, Ken AI assistant, health hub, academic learning centre & public services.</p>
       <div class="grid-2">
         <button class="gold" onclick="go('tracker')">🚌 Live Tracker</button>
-        <button class="primary" onclick="go('explore')">🧭 Explore Campus</button>
+        <button class="primary" onclick="go('health')">🏥 Health Hub</button>
       </div>
     </div>
     <div class="card">
-      <h2>Platform Modules</h2>
+      <h2>Explore Ecosystem Modules</h2>
       <div class="grid-2">
-        <div class="feature-card" onclick="go('tracker')"><h3>🚌 Shuttle Tracker</h3><p>Live GPS & 2D/3D maps</p></div>
-        <div class="feature-card" onclick="go('navigation')"><h3>🧭 Navigation</h3><p>Find halls & hostels</p></div>
-        <div class="feature-card" onclick="go('reports')"><h3>🚦 Traffic & Flood</h3><p>Live community reports</p></div>
-        <div class="feature-card" onclick="go('explore')"><h3>📍 Explore</h3><p>Hostels, food & services</p></div>
-        <div class="feature-card" onclick="go('safety')"><h3>🛡️ Safety Awareness</h3><p>Hotspots & risk reports</p></div>
-        <div class="feature-card" onclick="go('academics')"><h3>🎓 Academics</h3><p>CWA & KNUST links</p></div>
+        <div class="feature-card" onclick="go('tracker')"><h3>🚌 Shuttle Tracker</h3><p>Live GPS + 2D/3D Map</p></div>
+        <div class="feature-card" onclick="go('ghana')"><h3>🗺️ Ghana Map & Places</h3><p>16 regions + facilities</p></div>
+        <div class="feature-card" onclick="go('routes')"><h3>🧭 Route Planner</h3><p>Distance & ETA</p></div>
+        <div class="feature-card" onclick="go('kenai')"><h3>🤖 Ken AI</h3><p>Smart assistant</p></div>
+        <div class="feature-card" onclick="go('academic')"><h3>📚 Academic Centre</h3><p>Upload & learn</p></div>
+        <div class="feature-card" onclick="go('health')"><h3>🏥 TRAPHSE Health Hub</h3><p>Wellness & trackers</p></div>
+        <div class="feature-card" onclick="go('safety')"><h3>🛡️ Safety Awareness</h3><p>Hotspots & emergency</p></div>
         <div class="feature-card" onclick="go('founder')"><h3>👤 Founder</h3><p>Wright Kenneth Sarpong</p></div>
-        <div class="feature-card" onclick="go('reminders')"><h3>🔔 Reminders</h3><p>Exams, fees & deadlines</p></div>
+        <div class="feature-card" onclick="go('reports')"><h3>🚦 Traffic & Flood</h3><p>Community reports</p></div>
         <div class="feature-card" onclick="go('connect')"><h3>💬 Connect</h3><p>Music, Jitsi & Forum</p></div>
-        <div class="feature-card" onclick="go('settings')"><h3>🎨 Themes</h3><p>16 themes + custom colours</p></div>
       </div>
+    </div>
+  </div><div id="page-tracker" class="container hidden">
+  <div class="card">
+    <h2>🚌 Live Shuttle Tracker (2D / 3D)</h2>
+    <div class="map-modes">
+      <button id="mode-2d" class="active" onclick="setMapMode('2d')">2D Road</button>
+      <button id="mode-3d" onclick="setMapMode('3d')">3D Tilt</button>
+      <button id="mode-sat" onclick="setMapMode('sat')">Satellite</button>
+      <button id="mode-hyb" onclick="setMapMode('hyb')">Hybrid</button>
+    </div>
+    <div id="map"></div>
+    <div id="liveBar" class="live-bar" style="display:none;">
+      <div>🚌 <strong>Shuttle-1</strong></div>
+      <div>Status: <span id="liveStatus" class="status-online">Online</span></div>
+      <div>Speed: <span id="liveSpeed">0</span> km/h</div>
+      <div>Accuracy: <span id="liveAcc">0</span> m</div>
+      <div>Heading: <span id="liveHeading">0</span>°</div>
+      <div>Updated: <span id="liveTime">--</span></div>
+    </div>
+    <div id="loginPanel">
+      <input id="email" type="email" placeholder="Driver email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button class="primary" style="width:100%;margin-bottom:8px;" onclick="login()">Login as Driver</button>
+      <button class="success" style="width:100%;" onclick="startRiderView()">View as Rider (No login)</button>
+    </div>
+    <div id="driverPanel" class="hidden">
+      <p id="gpsInfo" style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px;">GPS ready</p>
+      <button id="shareBtn" class="primary" style="width:100%;margin-bottom:8px;" onclick="toggleSharing()">Start Sharing Location</button>
+      <button class="danger" style="width:100%;" onclick="logout()">Logout</button>
+    </div>
+    <div id="riderPanel" class="hidden">
+      <p id="riderStatus" style="text-align:center;margin-top:8px;color:var(--muted);">Waiting for shuttle location...</p>
+      <div id="stopInfo" style="font-size:13px;margin-top:8px;padding:10px;background:rgba(2,132,199,0.12);border-radius:8px;display:none;"></div>
+      <button class="danger" style="width:100%;margin-top:8px;" onclick="location.reload()">Back</button>
     </div>
   </div>
-
-  <div id="page-tracker" class="container hidden">
-    <div class="card">
-      <h2>🚌 Live Shuttle Tracker (2D / 3D)</h2>
-      <div class="map-modes">
-        <button id="mode-2d" class="active" onclick="setMapMode('2d')">2D Road</button>
-        <button id="mode-3d" onclick="setMapMode('3d')">3D Tilt</button>
-        <button id="mode-sat" onclick="setMapMode('sat')">Satellite</button>
-        <button id="mode-hyb" onclick="setMapMode('hyb')">Hybrid</button>
-      </div>
-      <div id="map"></div>
-      <div id="liveBar" class="live-bar" style="display:none;">
-        <div>🚌 <strong>Shuttle-1</strong></div>
-        <div>Status: <span id="liveStatus" class="status-online">Online</span></div>
-        <div>Speed: <span id="liveSpeed">0</span> km/h</div>
-        <div>Accuracy: <span id="liveAcc">0</span> m</div>
-        <div>Heading: <span id="liveHeading">0</span>°</div>
-        <div>Updated: <span id="liveTime">--</span></div>
-      </div>
-      <div id="loginPanel">
-        <input id="email" type="email" placeholder="Driver email" />
-        <input id="password" type="password" placeholder="Password" />
-        <button class="primary" style="width:100%;margin-bottom:8px;" onclick="login()">Login as Driver</button>
-        <button class="success" style="width:100%;" onclick="startRiderView()">View as Rider (No login)</button>
-      </div>
-      <div id="driverPanel" class="hidden">
-        <p id="gpsInfo" style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px;">GPS ready</p>
-        <button id="shareBtn" class="primary" style="width:100%;margin-bottom:8px;" onclick="toggleSharing()">Start Sharing Location</button>
-        <button class="danger" style="width:100%;" onclick="logout()">Logout</button>
-      </div>
-      <div id="riderPanel" class="hidden">
-        <p id="riderStatus" style="text-align:center;margin-top:8px;color:var(--muted);">Waiting for shuttle location...</p>
-        <div id="stopInfo" style="font-size:13px;margin-top:8px;padding:10px;background:rgba(2,132,199,0.12);border-radius:8px;display:none;"></div>
-        <button class="danger" style="width:100%;margin-top:8px;" onclick="location.reload()">Back</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2>📍 KNUST Stops</h2>
-      <div id="stopsList" class="grid-2"></div>
-    </div>
-  </div><div id="page-navigation" class="container hidden">
   <div class="card">
-    <h2>🧭 Campus Navigation</h2>
-    <input id="navSearch" placeholder="Search destination..." oninput="filterNavigation()" />
-    <div id="navList" class="grid-2" style="margin-top:8px;"></div>
-    <div id="navResult" style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(2,132,199,0.10);font-size:13px;display:none;"></div>
-  </div>
-  <div class="card">
-    <h2>🚏 Shuttle Stop Finder</h2>
-    <select id="fromStop" onchange="estimateCampusTrip()"></select>
-    <select id="toStop" onchange="estimateCampusTrip()"></select>
-    <div id="tripEstimate" style="font-size:13px;color:var(--muted);"></div>
+    <h2>📍 KNUST Campus Stops</h2>
+    <div id="stopsList" class="grid-2"></div>
   </div>
 </div>
 
-<div id="page-reports" class="container hidden">
+<div id="page-ghana" class="container hidden">
+  <div class="card">
+    <h2>🗺️ Ghana Interactive Map & Public Services</h2>
+    <p style="margin-bottom:8px;">Search verified institutions, healthcare, police stations, universities and transport hubs across all 16 regions.</p>
+    <select id="ghanaRegion" onchange="filterGhanaLocations()">
+      <option value="All">All 16 Regions</option>
+      <option value="Ashanti">Ashanti Region (KNUST)</option>
+      <option value="Greater Accra">Greater Accra Region</option>
+      <option value="Western">Western Region</option>
+      <option value="Western North">Western North Region</option>
+      <option value="Central">Central Region</option>
+      <option value="Eastern">Eastern Region</option>
+      <option value="Volta">Volta Region</option>
+      <option value="Oti">Oti Region</option>
+      <option value="Northern">Northern Region</option>
+      <option value="Savannah">Savannah Region</option>
+      <option value="North East">North East Region</option>
+      <option value="Upper East">Upper East Region</option>
+      <option value="Upper West">Upper West Region</option>
+      <option value="Bono">Bono Region</option>
+      <option value="Bono East">Bono East Region</option>
+      <option value="Ahafo">Ahafo Region</option>
+    </select>
+    <select id="ghanaCategory" onchange="filterGhanaLocations()">
+      <option value="All">All Services</option>
+      <option value="Hospital">🏥 Hospitals & Clinics</option>
+      <option value="University">🎓 Universities & Campuses</option>
+      <option value="Police">🚔 Police Stations</option>
+      <option value="Transport">🚌 Transport Terminals</option>
+      <option value="Emergency">🚨 Emergency Services</option>
+    </select>
+    <input id="ghanaSearch" placeholder="Search facility name or city..." oninput="filterGhanaLocations()" />
+    <button class="primary" style="width:100%;margin-bottom:10px;" onclick="locateUserForGhana()">📍 Find Places Near Me</button>
+    <div id="ghanaLocationsList" style="display:grid;gap:8px;"></div>
+  </div>
+  <div class="card">
+    <h2>🚨 Emergency Contacts (Ghana)</h2>
+    <div class="grid-2">
+      <a href="tel:191" class="danger" style="text-align:center;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;display:block;">🚔 Police: 191</a>
+      <a href="tel:193" class="danger" style="text-align:center;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;display:block;">🚑 Ambulance: 193</a>
+      <a href="tel:192" class="danger" style="text-align:center;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;display:block;">🚒 Fire: 192</a>
+      <a href="tel:112" class="danger" style="text-align:center;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;display:block;">📞 National Emergency: 112</a>
+    </div>
+    <p style="font-size:12px;margin-top:8px;color:var(--muted);">Note: This app helps locate facilities and dial emergency numbers but does not replace official emergency dispatch.</p>
+  </div>
+</div>
+
+<div id="page-routes" class="container hidden">
+  <div class="card">
+    <h2>🧭 Route Planner & Distance Calculator</h2>
+    <p style="margin-bottom:8px;">Calculate straight-line distance, estimated driving/walking time, and open directions in Google Maps.</p>
+    <label style="font-size:12px;color:var(--muted);">From:</label>
+    <input id="routeFrom" placeholder="e.g. KNUST Main Gate, Kumasi" value="KNUST, Kumasi" />
+    <label style="font-size:12px;color:var(--muted);">To:</label>
+    <input id="routeTo" placeholder="e.g. Kejetia Market, Kumasi" />
+    <div class="grid-2" style="margin-top:8px;">
+      <button class="primary" onclick="planRoute()">Calculate Route</button>
+      <button class="success" onclick="openExternalGoogleMaps()">Open Directions</button>
+    </div>
+    <div id="routeResult" style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(2,132,199,0.10);font-size:13px;display:none;"></div>
+  </div>
+  <div class="card">
+    <h2>📏 Quick Distance Between Major Cities</h2>
+    <select id="distCityA" onchange="quickCityDistance()"></select>
+    <select id="distCityB" onchange="quickCityDistance()"></select>
+    <div id="cityDistResult" style="font-weight:600;text-align:center;padding:8px;color:var(--primary);"></div>
+  </div>
+</div>
+
+<div id="page-voice" class="container hidden">
+  <div class="card" style="text-align:center;">
+    <h2>🎤 Voice-Activated Search</h2>
+    <p style="margin-bottom:12px;">Tap the microphone and speak a command (e.g. "Find nearest hospital", "Open Health Hub", "Find police station").</p>
+    <button class="mic-btn" onclick="startVoiceSearch()" id="voiceMicBtn">🎤</button>
+    <p id="voiceStatus" style="margin-top:10px;font-size:13px;color:var(--muted);">Tap microphone to start listening...</p>
+    <div id="voiceResult" style="margin-top:12px;padding:10px;border-radius:8px;background:rgba(2,132,199,0.10);font-size:13px;display:none;"></div>
+    <input id="voiceFallbackInput" placeholder="Or type your search/command here..." style="margin-top:12px;" />
+    <button class="primary" style="width:100%;" onclick="processVoiceCommand(document.getElementById('voiceFallbackInput').value)">Run Text Command</button>
+  </div>
+</div>
+
+<div id="page-kenai" class="container hidden">
+  <div class="card">
+    <h2>🤖 KEN AI Assistant</h2>
+    <p style="margin-bottom:8px;">Ask about KNUST, Geography, GIS, transport, health education, or how to use TRAPHSE.</p>
+    <div id="kenAiChat" class="chat-box"></div>
+    <div style="display:flex;gap:6px;">
+      <input id="kenAiInput" placeholder="Ask Ken AI anything..." style="margin:0;" />
+      <button class="gold" onclick="sendKenAi()">Send</button>
+    </div>
+    <div class="grid-2" style="margin-top:8px;">
+      <button class="secondary" onclick="askKenAiQuick('Where is the nearest hospital?')">🏥 Nearest Hospital</button>
+      <button class="secondary" onclick="askKenAiQuick('How do I use the shuttle tracker?')">🚌 How to Track</button>
+      <button class="secondary" onclick="askKenAiQuick('What is GIS and Remote Sensing?')">🗺️ GIS Info</button>
+      <button class="secondary" onclick="clearKenAi()">🗑️ Clear Chat</button>
+    </div>
+  </div>
+</div>
+
+<div id="page-academic" class="container hidden">
+  <div class="card">
+    <h2>📚 KEN AI Academic Learning Centre</h2>
+    <input id="docTitle" placeholder="Document title (e.g. GEO 101 Lecture 1)" />
+    <input type="file" id="docFile" accept=".txt,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx" />
+    <button class="primary" style="width:100%;margin-bottom:8px;" onclick="uploadAcademicDoc()">Upload & Save Document</button>
+    <p style="font-size:11px;color:var(--muted);">TXT files summarise immediately; PDF/PPTX/DOCX parsing requires a cloud parser/AI backend.</p>
+  </div>
+  <div class="card">
+    <h2>📖 Uploaded Documents Library</h2>
+    <div id="academicDocsList" style="display:grid;gap:8px;">No documents uploaded yet.</div>
+  </div>
+  <div class="card">
+    <h2>📝 Practice Question Generator</h2>
+    <input id="genTopic" placeholder="Topic (e.g. Map Projections, CWA, GIS)" />
+    <button class="success" style="width:100%;margin-bottom:8px;" onclick="generatePracticeQuestions()">Generate 5 Practice Questions</button>
+    <div id="generatedQuestions" style="font-size:13px;color:var(--muted);"></div>
+    <button class="secondary" style="width:100%;margin-top:8px;" onclick="downloadStudyNotes()">⬇️ Download Generated Notes (.txt)</button>
+  </div>
+</div>
+
+<div id="page-health" class="container hidden">
+  <div class="card">
+    <h2>🏥 TRAPHSE Health Hub</h2>
+    <p style="margin-bottom:8px;">Educational health info for general wellness. Not a substitute for medical advice.</p>
+    <div class="grid-2">
+      <button class="primary" onclick="showHealthTopic('general')">🩺 General</button>
+      <button class="success" onclick="showHealthTopic('nutrition')">🥗 Nutrition</button>
+      <button class="gold" onclick="showHealthTopic('fitness')">🏃 Fitness</button>
+      <button class="danger" onclick="showHealthTopic('women')">🌸 Women's Health</button>
+      <button class="secondary" onclick="showHealthTopic('men')">💪 Men's Health</button>
+      <button class="primary" onclick="showHealthTopic('mental')">🧠 Mental</button>
+      <button class="success" onclick="showHealthTopic('prevention')">🛡️ Prevention</button>
+      <button class="gold" onclick="showHealthTopic('emergency')">🚨 Warning Signs</button>
+    </div>
+    <div id="healthTopicBox" style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(2,132,199,0.10);font-size:13px;"></div>
+  </div>
+  <div class="card">
+    <h2>⚖️ BMI & Wellness Calculator</h2>
+    <div class="grid-2">
+      <input id="bmiWeight" type="number" placeholder="Weight (kg)" />
+      <input id="bmiHeight" type="number" placeholder="Height (cm)" />
+    </div>
+    <button class="primary" style="width:100%;" onclick="calculateBMI()">Calculate BMI</button>
+    <div id="bmiResult" style="font-weight:bold;text-align:center;padding:10px;"></div>
+  </div>
+  <div class="card">
+    <h2>🌸 Private Menstrual Cycle Tracker</h2>
+    <label style="font-size:12px;color:var(--muted);">First Day of Last Period:</label>
+    <input id="periodStart" type="date" />
+    <label style="font-size:12px;color:var(--muted);">Average Cycle Length (days):</label>
+    <input id="cycleLength" type="number" value="28" />
+    <button class="success" style="width:100%;margin-bottom:8px;" onclick="savePeriodTracker()">Save & Calculate</button>
+    <div id="periodResult" style="font-size:13px;padding:10px;border-radius:8px;background:rgba(2,132,199,0.10);"></div>
+  </div>
+  <div class="card">
+    <h2>🔗 Trusted Health Resources</h2>
+    <div style="display:grid;gap:6px;font-size:13px;">
+      <a href="https://www.ghs.gov.gh/" target="_blank" style="color:var(--primary);">🇬🇭 Ghana Health Service</a>
+      <a href="https://www.moh.gov.gh/" target="_blank" style="color:var(--primary);">🏛️ Ministry of Health Ghana</a>
+      <a href="https://www.who.int/" target="_blank" style="color:var(--primary);">🌍 World Health Organization</a>
+      <a href="https://medlineplus.gov/" target="_blank" style="color:var(--primary);">📚 MedlinePlus</a>
+    </div>
+  </div>
+</div><div id="page-reports" class="container hidden">
   <div class="card">
     <h2>🚦 TrafficWatch (Community Reports)</h2>
-    <p style="margin-bottom:8px;font-size:13px;color:var(--muted);">Reports also appear as colored dots on the Live Tracker map.</p>
     <select id="trafficType">
       <option value="Free-flowing">🟢 Free-flowing</option>
       <option value="Moderate">🟡 Moderate traffic</option>
@@ -234,14 +390,6 @@
     <button class="danger" style="width:100%;margin-bottom:10px;" onclick="submitSafetyReport()">Submit Safety Report</button>
     <div id="safetyReportsList" style="font-size:13px;color:var(--muted);">Loading...</div>
   </div>
-  <div class="card">
-    <h2>📞 Emergency Contacts</h2>
-    <ul>
-      <li><strong>Ghana Police:</strong> 191</li>
-      <li><strong>Ambulance:</strong> 193</li>
-      <li><strong>Fire Service:</strong> 192</li>
-    </ul>
-  </div>
 </div>
 
 <div id="page-explore" class="container hidden">
@@ -257,7 +405,6 @@
   <div class="card">
     <h2>🏠 KOSASS Hostels</h2>
     <p style="margin-bottom:8px;"><a href="https://kosass.knust.edu.gh/hostels" target="_blank" style="color:var(--primary);font-weight:600;">kosass.knust.edu.gh/hostels</a></p>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">⚠️ Availability not confirmed — contact hostel management.</p>
     <div id="exploreList" style="display:grid;gap:8px;"></div>
   </div>
 </div>
@@ -292,7 +439,6 @@
       <a href="https://geography.knust.edu.gh/" target="_blank" style="color:var(--primary);">🗺️ Geography & Rural Development</a>
       <a href="https://aim.knust.edu.gh/" target="_blank" style="color:var(--primary);">📋 KNUST AIM Portal</a>
       <a href="https://library.knust.edu.gh/" target="_blank" style="color:var(--primary);">📚 KNUST Library</a>
-      <a href="https://kosass.knust.edu.gh/hostels" target="_blank" style="color:var(--primary);">🏠 KOSASS Hostels</a>
     </div>
   </div>
 </div>
@@ -313,7 +459,6 @@
       <li>Team Owner & Lead — NASA Space Apps Challenge 2026</li>
       <li>GEOSA KNUST Leader</li>
       <li>Yomi Ghana Campus Ambassador</li>
-      <li>Youth Member of Parliament for Kumawu, YGI-UNYA Ghana</li>
     </ul>
   </div>
 </div>
@@ -321,7 +466,6 @@
 <div id="page-reminders" class="container hidden">
   <div class="card">
     <h2>🔔 Reminders & Deadlines</h2>
-    <p style="margin-bottom:8px;">Add exam times, registration deadlines, fee payments, assignment due dates or general updates. Saved on this device.</p>
     <input id="remTitle" placeholder="Title (e.g. CWA Registration Deadline)" />
     <select id="remType">
       <option value="Exam">📝 Exam</option>
@@ -405,7 +549,7 @@
     <a href="https://www.knust.edu.gh/" target="_blank">KNUST</a> ·
     <a href="https://geography.knust.edu.gh/" target="_blank">Geography Dept</a> ·
     <a href="https://kosass.knust.edu.gh/hostels" target="_blank">KOSASS</a> ·
-    <a href="https://library.knust.edu.gh/" target="_blank">Library</a>
+    <a href="https://www.ghs.gov.gh/" target="_blank">Ghana Health Service</a>
   </p>
   <p id="copyrightLine">© 2026 TRAPHSE. All rights reserved.</p>
 </footer>
@@ -413,12 +557,11 @@
 <nav class="bottom">
   <button id="nav-home" class="active" onclick="go('home')">🏠<span>Home</span></button>
   <button id="nav-tracker" onclick="go('tracker')">🚌<span>Tracker</span></button>
-  <button id="nav-explore" onclick="go('explore')">📍<span>Explore</span></button>
-  <button id="nav-reports" onclick="go('reports')">🚦<span>Reports</span></button>
-  <button id="nav-safety" onclick="go('safety')">🛡️<span>Safety</span></button>
-  <button id="nav-academics" onclick="go('academics')">🎓<span>Academics</span></button>
+  <button id="nav-ghana" onclick="go('ghana')">🗺️<span>Ghana</span></button>
+  <button id="nav-health" onclick="go('health')">🏥<span>Health</span></button>
+  <button id="nav-kenai" onclick="go('kenai')">🤖<span>Ken AI</span></button>
+  <button id="nav-academic" onclick="go('academic')">📚<span>Academic</span></button>
   <button id="nav-founder" onclick="go('founder')">👤<span>Founder</span></button>
-  <button id="nav-connect" onclick="go('connect')">💬<span>Connect</span></button>
   <button id="nav-settings" onclick="go('settings')">🎨<span>Themes</span></button>
 </nav>
 
@@ -445,6 +588,7 @@
     let currentMode = '2d';
     let lastCoords = { lat: 6.6732, lng: -1.5710, heading: 0 };
     let trafficMarkers = [];
+    let userLatLng = null;
 
     const CAMPUS_STOPS = [
       { name: "Unity Hall", lat: 6.6745, lng: -1.5690 },
@@ -466,6 +610,38 @@
       "Ayeduase Gate": { lat: 6.6705, lng: -1.5635 },
       "Bomso Junction": { lat: 6.6810, lng: -1.5640 },
       "Kotei Road": { lat: 6.6835, lng: -1.5720 }
+    };
+
+    const GHANA_LOCATIONS = [
+      { region: "Ashanti", cat: "University", name: "KNUST Main Campus", city: "Kumasi", lat: 6.6732, lng: -1.5710, desc: "Kwame Nkrumah University of Science and Technology" },
+      { region: "Ashanti", cat: "Hospital", name: "Komfo Anokye Teaching Hospital (KATH)", city: "Kumasi", lat: 6.6985, lng: -1.6255, desc: "Major teaching hospital in Kumasi" },
+      { region: "Ashanti", cat: "Hospital", name: "KNUST University Hospital (UHS)", city: "Kumasi", lat: 6.6775, lng: -1.5680, desc: "University Health Services, KNUST Campus" },
+      { region: "Ashanti", cat: "Police", name: "KNUST Campus Police Post", city: "Kumasi", lat: 6.6715, lng: -1.5660, desc: "Campus security & police post near Main Gate" },
+      { region: "Ashanti", cat: "Transport", name: "Kejetia Market & Transport Terminal", city: "Kumasi", lat: 6.6960, lng: -1.6240, desc: "Central Kumasi bus & transport hub" },
+      { region: "Greater Accra", cat: "Hospital", name: "Korle Bu Teaching Hospital", city: "Accra", lat: 5.5360, lng: -0.2280, desc: "Major teaching hospital in Accra" },
+      { region: "Greater Accra", cat: "University", name: "University of Ghana (Legon)", city: "Accra", lat: 5.6508, lng: -0.1869, desc: "Premier university campus in Legon" },
+      { region: "Greater Accra", cat: "Police", name: "Accra Central Police Station", city: "Accra", lat: 5.5480, lng: -0.2050, desc: "Central Accra police station" },
+      { region: "Greater Accra", cat: "Transport", name: "Circle Odawna Transport Terminal", city: "Accra", lat: 5.5680, lng: -0.2080, desc: "Major bus terminal at Kwame Nkrumah Circle" },
+      { region: "Central", cat: "University", name: "University of Cape Coast (UCC)", city: "Cape Coast", lat: 5.1315, lng: -1.2795, desc: "UCC Main Campus" },
+      { region: "Central", cat: "Hospital", name: "Cape Coast Teaching Hospital", city: "Cape Coast", lat: 5.1150, lng: -1.2450, desc: "Regional teaching hospital" },
+      { region: "Northern", cat: "University", name: "University for Development Studies (Tamale)", city: "Tamale", lat: 9.4008, lng: -0.8393, desc: "UDS Tamale Campus" },
+      { region: "Northern", cat: "Hospital", name: "Tamale Teaching Hospital", city: "Tamale", lat: 9.4065, lng: -0.8520, desc: "Major referral hospital in Northern Region" },
+      { region: "Western", cat: "Hospital", name: "Effia Nkwanta Regional Hospital", city: "Sekondi-Takoradi", lat: 4.9430, lng: -1.7150, desc: "Regional hospital in Sekondi-Takoradi" },
+      { region: "Volta", cat: "University", name: "University of Health and Allied Sciences (UHAS)", city: "Ho", lat: 6.6114, lng: 0.4708, desc: "UHAS Ho Campus" },
+      { region: "Eastern", cat: "Hospital", name: "Eastern Regional Hospital", city: "Koforidua", lat: 6.0940, lng: -0.2590, desc: "Regional hospital in Koforidua" }
+    ];
+
+    const MAJOR_CITIES = {
+      "Kumasi": { lat: 6.6885, lng: -1.6244 },
+      "Accra": { lat: 5.6037, lng: -0.1870 },
+      "Cape Coast": { lat: 5.1053, lng: -1.2466 },
+      "Takoradi": { lat: 4.9016, lng: -1.7831 },
+      "Tamale": { lat: 9.4008, lng: -0.8393 },
+      "Ho": { lat: 6.6008, lng: 0.4713 },
+      "Koforidua": { lat: 6.0940, lng: -0.2591 },
+      "Sunyani": { lat: 7.3399, lng: -2.3268 },
+      "Bolgatanga": { lat: 10.7856, lng: -0.8514 },
+      "Wa": { lat: 10.0601, lng: -2.5099 }
     };
 
     const EXPLORE_ITEMS = [
@@ -518,294 +694,180 @@
     }
     window.showToast = showToast;
 
+    // LIVE GHANA CLOCK
+    function updateGhanaClock() {
+      const el = document.getElementById('ghanaClock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleString('en-GH', { timeZone: 'Africa/Accra', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }) + ' GMT';
+    }
+    updateGhanaClock();
+    setInterval(updateGhanaClock, 1000);
+
+    // THEMES
     function applyThemeVars(t) {
       const r = document.documentElement.style;
-      r.setProperty('--primary', t.primary);
-      r.setProperty('--primary-2', t.primary2);
-      r.setProperty('--accent', t.accent);
-      r.setProperty('--bg', t.bg);
-      r.setProperty('--surface', t.surface);
-      r.setProperty('--text', t.text);
-      r.setProperty('--nav-bg', t.nav);
+      r.setProperty('--primary', t.primary); r.setProperty('--primary-2', t.primary2); r.setProperty('--accent', t.accent);
+      r.setProperty('--bg', t.bg); r.setProperty('--surface', t.surface); r.setProperty('--text', t.text); r.setProperty('--nav-bg', t.nav);
       localStorage.setItem('traphse_theme_vars', JSON.stringify(t));
     }
-
-    window.setThemeById = (id) => {
-      const t = THEMES.find(x => x.id === id);
-      if (!t) return;
-      applyThemeVars(t); renderThemeGrid();
-      showToast("🎨 Theme: " + t.name);
-    };
-
+    window.setThemeById = (id) => { const t = THEMES.find(x => x.id === id); if (!t) return; applyThemeVars(t); renderThemeGrid(); showToast("🎨 Theme: " + t.name); };
     function renderThemeGrid() {
-      const grid = document.getElementById('themeGrid');
-      if (!grid) return;
+      const grid = document.getElementById('themeGrid'); if (!grid) return;
       const saved = JSON.parse(localStorage.getItem('traphse_theme_vars') || '{"id":"sky"}');
-      grid.innerHTML = THEMES.map(t => `
-        <div class="theme-card ${saved.id === t.id ? 'active' : ''}" onclick="setThemeById('${t.id}')">
-          <div class="swatch" style="background:linear-gradient(135deg, ${t.primary}, ${t.primary2});"></div>
-          <strong>${t.name}</strong>
-        </div>`).join('');
+      grid.innerHTML = THEMES.map(t => `<div class="theme-card ${saved.id === t.id ? 'active' : ''}" onclick="setThemeById('${t.id}')"><div class="swatch" style="background:linear-gradient(135deg, ${t.primary}, ${t.primary2});"></div><strong>${t.name}</strong></div>`).join('');
     }
-
     window.applyCustomTheme = () => {
       const primary = document.getElementById('customPrimary').value.trim() || '#0284c7';
       const bg = document.getElementById('customBg').value.trim() || '#f0f9ff';
       const accent = document.getElementById('customAccent').value.trim() || '#f59e0b';
       applyThemeVars({ id: 'custom', name: 'Custom', primary, primary2: primary, accent, bg, surface: '#ffffff', text: '#0f172a', nav: '#0f172a' });
-      renderThemeGrid();
-      showToast("🎨 Custom theme applied");
+      renderThemeGrid(); showToast("🎨 Custom theme applied");
     };
     window.resetTheme = () => setThemeById('sky');
-    if (localStorage.getItem('traphse_theme_vars')) {
-      applyThemeVars(JSON.parse(localStorage.getItem('traphse_theme_vars')));
-    }
+    if (localStorage.getItem('traphse_theme_vars')) applyThemeVars(JSON.parse(localStorage.getItem('traphse_theme_vars')));
 
+    // MAP
     function getStyle(mode) {
-      if (mode === 'sat' || mode === 'hyb') {
-        return {
-          version: 8,
-          sources: { sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, attribution: '© Esri' } },
-          layers: [{ id: 'sat', type: 'raster', source: 'sat' }]
-        };
-      }
+      if (mode === 'sat' || mode === 'hyb') return { version: 8, sources: { sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, attribution: '© Esri' } }, layers: [{ id: 'sat', type: 'raster', source: 'sat' }] };
       return 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
     }
-
     function initMap() {
       if (map) return;
-      map = new maplibregl.Map({
-        container: 'map', style: getStyle('2d'),
-        center: [lastCoords.lng, lastCoords.lat], zoom: 15, pitch: 0, bearing: 0, antialias: true
-      });
+      map = new maplibregl.Map({ container: 'map', style: getStyle('2d'), center: [lastCoords.lng, lastCoords.lat], zoom: 15, pitch: 0, bearing: 0, antialias: true });
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
-      map.on('load', () => {
-        addStopMarkers();
-        if (lastUpdate) updateMap(lastCoords.lat, lastCoords.lng, lastCoords.heading);
-      });
+      map.on('load', () => { addStopMarkers(); if (lastUpdate) updateMap(lastCoords.lat, lastCoords.lng, lastCoords.heading); });
       const list = document.getElementById('stopsList');
       if (list) {
         list.innerHTML = '';
         CAMPUS_STOPS.forEach(s => {
-          const b = document.createElement('button');
-          b.className = 'primary'; b.style.fontSize = '12px'; b.textContent = s.name;
+          const b = document.createElement('button'); b.className = 'primary'; b.style.fontSize = '12px'; b.textContent = s.name;
           b.onclick = () => map && map.flyTo({ center: [s.lng, s.lat], zoom: 17, pitch: currentMode === '3d' ? 55 : 0 });
           list.appendChild(b);
         });
       }
     }
-
     function addStopMarkers() {
       if (!map || !map.getStyle()) return;
       CAMPUS_STOPS.forEach(s => {
-        const el = document.createElement('div');
-        el.style = "width:12px;height:12px;border-radius:50%;background:#f59e0b;border:2px solid #fff;";
-        new maplibregl.Marker({ element: el }).setLngLat([s.lng, s.lat])
-          .setPopup(new maplibregl.Popup().setText("📍 " + s.name)).addTo(map);
+        const el = document.createElement('div'); el.style = "width:12px;height:12px;border-radius:50%;background:#f59e0b;border:2px solid #fff;";
+        new maplibregl.Marker({ element: el }).setLngLat([s.lng, s.lat]).setPopup(new maplibregl.Popup().setText("📍 " + s.name)).addTo(map);
       });
     }
-
     function renderTrafficMarkersOnMap(reports) {
-      trafficMarkers.forEach(m => m.remove());
-      trafficMarkers = [];
+      trafficMarkers.forEach(m => m.remove()); trafficMarkers = [];
       if (!map) return;
       reports.forEach(r => {
-        const loc = TRAFFIC_LOCATIONS[r.location];
-        if (!loc) return;
+        const loc = TRAFFIC_LOCATIONS[r.location]; if (!loc) return;
         let color = "#22c55e";
-        if (r.type.includes("Moderate")) color = "#facc15";
-        else if (r.type.includes("Heavy")) color = "#f97316";
-        else if (r.type.includes("Severe") || r.type.includes("Accident")) color = "#ef4444";
-        else if (r.type.includes("Construction")) color = "#94a3b8";
-
-        const el = document.createElement('div');
-        el.style = `width:16px;height:16px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 0 6px rgba(0,0,0,0.5);cursor:pointer;`;
-        const m = new maplibregl.Marker({ element: el }).setLngLat([loc.lng, loc.lat])
-          .setPopup(new maplibregl.Popup().setHTML(`<strong>${r.type}</strong><br>${r.location}<br><small>Community Report</small>`))
-          .addTo(map);
+        if (r.type.includes("Moderate")) color = "#facc15"; else if (r.type.includes("Heavy")) color = "#f97316"; else if (r.type.includes("Severe") || r.type.includes("Accident")) color = "#ef4444"; else if (r.type.includes("Construction")) color = "#94a3b8";
+        const el = document.createElement('div'); el.style = `width:16px;height:16px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 0 6px rgba(0,0,0,0.5);cursor:pointer;`;
+        const m = new maplibregl.Marker({ element: el }).setLngLat([loc.lng, loc.lat]).setPopup(new maplibregl.Popup().setHTML(`<strong>${r.type}</strong><br>${r.location}<br><small>Community Report</small>`)).addTo(map);
         trafficMarkers.push(m);
       });
     }
-
     window.setMapMode = (mode) => {
       currentMode = mode;
-      ['2d','3d','sat','hyb'].forEach(m => {
-        const btn = document.getElementById('mode-' + m);
-        if (btn) btn.classList.toggle('active', m === mode);
-      });
-      if (!map) initMap();
-      if (!map) return;
+      ['2d','3d','sat','hyb'].forEach(m => { const btn = document.getElementById('mode-' + m); if (btn) btn.classList.toggle('active', m === mode); });
+      if (!map) initMap(); if (!map) return;
       if (mode === '2d') { map.setStyle(getStyle('2d')); map.easeTo({ pitch: 0, bearing: 0, duration: 600 }); }
       else if (mode === '3d') { map.setStyle(getStyle('2d')); map.easeTo({ pitch: 60, bearing: -20, duration: 800 }); }
       else if (mode === 'sat') { map.setStyle(getStyle('sat')); map.easeTo({ pitch: 0, duration: 600 }); }
       else if (mode === 'hyb') { map.setStyle(getStyle('sat')); map.easeTo({ pitch: 55, bearing: 0, duration: 800 }); }
-      map.once('styledata', () => {
-        addStopMarkers();
-        if (lastUpdate) updateMap(lastCoords.lat, lastCoords.lng, lastCoords.heading);
-      });
+      map.once('styledata', () => { addStopMarkers(); if (lastUpdate) updateMap(lastCoords.lat, lastCoords.lng, lastCoords.heading); });
       showToast("🗺️ Map: " + mode.toUpperCase());
     };
 
     window.go = (page) => {
-      ['home','tracker','navigation','reports','safety','explore','academics','founder','reminders','connect','settings'].forEach(p => {
-        const el = document.getElementById('page-' + p);
-        if (el) el.classList.toggle('hidden', p !== page);
-        const nb = document.getElementById('nav-' + p);
-        if (nb) nb.classList.toggle('active', p === page);
+      ['home','tracker','ghana','routes','voice','kenai','academic','health','reports','safety','explore','academics','founder','reminders','connect','settings'].forEach(p => {
+        const el = document.getElementById('page-' + p); if (el) el.classList.toggle('hidden', p !== page);
+        const nb = document.getElementById('nav-' + p); if (nb) nb.classList.toggle('active', p === page);
       });
       if (page === 'tracker') { initMap(); setTimeout(() => map && map.resize(), 250); listenReports(); }
+      if (page === 'ghana') filterGhanaLocations();
+      if (page === 'routes') initRouteSelects();
+      if (page === 'health') showHealthTopic('general');
+      if (page === 'academic') renderAcademicDocs();
+      if (page === 'kenai') initKenAi();
       if (page === 'academics') renderHistory();
       if (page === 'connect') listenToForum();
       if (page === 'reports') listenReports();
       if (page === 'safety') { renderSafety(); listenSafetyReports(); }
       if (page === 'explore') filterExplore('hostel');
-      if (page === 'navigation') { renderNavList(); populateStopSelects(); }
       if (page === 'settings') renderThemeGrid();
       if (page === 'reminders') renderReminders();
     };
 
-    window.login = async () => {
-      const email = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
-      try { await signInWithEmailAndPassword(auth, email, password); showToast("✅ Driver logged in"); }
-      catch (e) { showToast("❌ Login failed: " + e.message); }
-    };
+    // DRIVER GPS
+    window.login = async () => { try { await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('password').value); showToast("✅ Driver logged in"); } catch (e) { showToast("❌ Login failed: " + e.message); } };
     window.logout = async () => { stopSharing(); await signOut(auth); location.reload(); };
-    window.startRiderView = () => {
-      initMap();
-      document.getElementById('loginPanel').classList.add('hidden');
-      document.getElementById('riderPanel').classList.remove('hidden');
-      document.getElementById('liveBar').style.display = 'grid';
-      listenToShuttle();
-      listenReports();
-    };
+    window.startRiderView = () => { initMap(); document.getElementById('loginPanel').classList.add('hidden'); document.getElementById('riderPanel').classList.remove('hidden'); document.getElementById('liveBar').style.display = 'grid'; listenToShuttle(); listenReports(); };
     window.toggleSharing = () => { sharing ? stopSharing() : startSharing(); };
-
     function nearestStop(lat, lng) {
       let best = null, minDist = Infinity;
-      CAMPUS_STOPS.forEach(s => {
-        const d = Math.hypot((lat - s.lat) * 111320, (lng - s.lng) * 111320 * Math.cos(lat * Math.PI / 180));
-        if (d < minDist) { minDist = d; best = s; }
-      });
+      CAMPUS_STOPS.forEach(s => { const d = Math.hypot((lat - s.lat) * 111320, (lng - s.lng) * 111320 * Math.cos(lat * Math.PI / 180)); if (d < minDist) { minDist = d; best = s; } });
       return { stop: best, dist: Math.round(minDist) };
     }
-
     function startSharing() {
       if (!navigator.geolocation) return showToast("GPS not supported");
-      sharing = true;
-      document.getElementById('shareBtn').textContent = "Stop Sharing";
-      document.getElementById('shareBtn').className = "danger";
-      document.getElementById('shareBtn').style.width = "100%";
+      sharing = true; document.getElementById('shareBtn').textContent = "Stop Sharing"; document.getElementById('shareBtn').className = "danger"; document.getElementById('shareBtn').style.width = "100%";
       watchId = navigator.geolocation.watchPosition(async (pos) => {
         const { latitude, longitude, speed, heading, accuracy } = pos.coords;
-        lastUpdate = Date.now();
-        lastCoords = { lat: latitude, lng: longitude, heading: heading || 0 };
-        await setDoc(doc(db, "shuttles", "shuttle-1"), {
-          lat: latitude, lng: longitude, speed: speed || 0, heading: heading || 0,
-          accuracy: Math.round(accuracy || 0), updatedAt: serverTimestamp()
-        });
+        lastUpdate = Date.now(); lastCoords = { lat: latitude, lng: longitude, heading: heading || 0 };
+        await setDoc(doc(db, "shuttles", "shuttle-1"), { lat: latitude, lng: longitude, speed: speed || 0, heading: heading || 0, accuracy: Math.round(accuracy || 0), updatedAt: serverTimestamp() });
         updateMap(latitude, longitude, heading || 0);
         document.getElementById('gpsInfo').textContent = `Accuracy: ±${Math.round(accuracy)}m | Speed: ${Math.round((speed || 0) * 3.6)} km/h`;
       }, (err) => showToast("GPS error: " + err.message), { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 });
     }
-
     function stopSharing() {
-      sharing = false;
-      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-      watchId = null;
-      const btn = document.getElementById('shareBtn');
-      if (btn) { btn.textContent = "Start Sharing Location"; btn.className = "primary"; btn.style.width = "100%"; }
+      sharing = false; if (watchId !== null) navigator.geolocation.clearWatch(watchId); watchId = null;
+      const btn = document.getElementById('shareBtn'); if (btn) { btn.textContent = "Start Sharing Location"; btn.className = "primary"; btn.style.width = "100%"; }
     }
-
     function listenToShuttle() {
-      const status = document.getElementById('riderStatus');
-      const stopInfo = document.getElementById('stopInfo');
-      const liveBar = document.getElementById('liveBar');
+      const status = document.getElementById('riderStatus'); const stopInfo = document.getElementById('stopInfo'); const liveBar = document.getElementById('liveBar');
       if (offlineTimer) clearInterval(offlineTimer);
       onSnapshot(doc(db, "shuttles", "shuttle-1"), (snap) => {
         if (snap.exists()) {
-          const data = snap.data();
-          lastUpdate = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : Date.now();
+          const data = snap.data(); lastUpdate = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : Date.now();
           lastCoords = { lat: data.lat, lng: data.lng, heading: data.heading || 0 };
           updateMap(data.lat, data.lng, data.heading || 0);
           if (map) map.flyTo({ center: [data.lng, data.lat], zoom: 16, duration: 800 });
-          const kmh = Math.round((data.speed || 0) * 3.6);
-          const near = nearestStop(data.lat, data.lng);
+          const kmh = Math.round((data.speed || 0) * 3.6); const near = nearestStop(data.lat, data.lng);
           const etaSec = kmh > 3 ? Math.round((near.dist / (kmh / 3.6))) : null;
           status.textContent = `🚌 Live | ${kmh} km/h | ±${data.accuracy || 0}m`;
-          if (liveBar) {
-            liveBar.style.display = 'grid';
-            document.getElementById('liveStatus').textContent = 'Online';
-            document.getElementById('liveStatus').className = 'status-online';
-            document.getElementById('liveSpeed').textContent = kmh;
-            document.getElementById('liveAcc').textContent = data.accuracy || 0;
-            document.getElementById('liveHeading').textContent = Math.round(data.heading || 0);
-            document.getElementById('liveTime').textContent = new Date(lastUpdate).toLocaleTimeString();
-          }
-          if (near.stop && stopInfo) {
-            stopInfo.style.display = 'block';
-            stopInfo.innerHTML = `📍 Nearest: <strong>${near.stop.name}</strong> (${near.dist}m)` +
-              (etaSec !== null ? ` • ETA ~${etaSec}s` : '');
-          }
+          if (liveBar) { liveBar.style.display = 'grid'; document.getElementById('liveStatus').textContent = 'Online'; document.getElementById('liveStatus').className = 'status-online'; document.getElementById('liveSpeed').textContent = kmh; document.getElementById('liveAcc').textContent = data.accuracy || 0; document.getElementById('liveHeading').textContent = Math.round(data.heading || 0); document.getElementById('liveTime').textContent = new Date(lastUpdate).toLocaleTimeString(); }
+          if (near.stop && stopInfo) { stopInfo.style.display = 'block'; stopInfo.innerHTML = `📍 Nearest: <strong>${near.stop.name}</strong> (${near.dist}m)` + (etaSec !== null ? ` • ETA ~${etaSec}s` : ''); }
         } else { status.textContent = "Waiting for driver..."; }
       });
       offlineTimer = setInterval(() => {
         if (lastUpdate && Date.now() - lastUpdate > 45000) {
-          status.textContent = "⚠️ Shuttle signal disconnected";
-          const ls = document.getElementById('liveStatus');
-          if (ls) { ls.textContent = 'Offline'; ls.className = 'status-offline'; }
+          status.textContent = "⚠️ Shuttle signal disconnected"; const ls = document.getElementById('liveStatus'); if (ls) { ls.textContent = 'Offline'; ls.className = 'status-offline'; }
         }
       }, 5000);
     }
-
     function updateMap(lat, lng, heading) {
       if (!map) return;
       const iconHtml = `<div class="shuttle-marker" style="transform:rotate(${Math.round(heading || 0)}deg)">🚌</div>`;
-      if (!marker) {
-        const el = document.createElement('div'); el.innerHTML = iconHtml;
-        marker = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
-      } else {
-        marker.setLngLat([lng, lat]);
-        const inner = marker.getElement().querySelector('.shuttle-marker');
-        if (inner) inner.style.transform = `rotate(${Math.round(heading || 0)}deg)`;
-      }
+      if (!marker) { const el = document.createElement('div'); el.innerHTML = iconHtml; marker = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map); }
+      else { marker.setLngLat([lng, lat]); const inner = marker.getElement().querySelector('.shuttle-marker'); if (inner) inner.style.transform = `rotate(${Math.round(heading || 0)}deg)`; }
     }
-
     onAuthStateChanged(auth, (user) => {
-      if (user) {
-        document.getElementById('loginPanel').classList.add('hidden');
-        document.getElementById('riderPanel').classList.add('hidden');
-        document.getElementById('driverPanel').classList.remove('hidden');
-        document.getElementById('liveBar').style.display = 'grid';
-        initMap(); listenToShuttle();
-      }
+      if (user) { document.getElementById('loginPanel').classList.add('hidden'); document.getElementById('riderPanel').classList.add('hidden'); document.getElementById('driverPanel').classList.remove('hidden'); document.getElementById('liveBar').style.display = 'grid'; initMap(); listenToShuttle(); }
     });
 
+    // CWA
     let courses = [{ code: '', credit: 3, mark: 0 }];
     function renderCourses() {
-      const container = document.getElementById('courseList');
-      if (!container) return;
-      container.innerHTML = '';
-      courses.forEach((c, i) => {
-        container.innerHTML += `
-          <div style="display:flex;gap:6px;margin-bottom:6px;">
-            <input placeholder="Code" value="${c.code}" onchange="updateCourse(${i},'code',this.value)" style="margin:0;" />
-            <input type="number" placeholder="Credit" value="${c.credit}" onchange="updateCourse(${i},'credit',this.value)" style="margin:0;width:80px;" />
-            <input type="number" placeholder="Mark %" value="${c.mark}" onchange="updateCourse(${i},'mark',this.value)" style="margin:0;width:90px;" />
-          </div>`;
-      });
+      const container = document.getElementById('courseList'); if (!container) return; container.innerHTML = '';
+      courses.forEach((c, i) => { container.innerHTML += `<div style="display:flex;gap:6px;margin-bottom:6px;"><input placeholder="Code" value="${c.code}" onchange="updateCourse(${i},'code',this.value)" style="margin:0;" /><input type="number" placeholder="Credit" value="${c.credit}" onchange="updateCourse(${i},'credit',this.value)" style="margin:0;width:80px;" /><input type="number" placeholder="Mark %" value="${c.mark}" onchange="updateCourse(${i},'mark',this.value)" style="margin:0;width:90px;" /></div>`; });
     }
     window.addCourse = () => { courses.push({ code: '', credit: 3, mark: 0 }); renderCourses(); };
     window.updateCourse = (i, field, val) => { courses[i][field] = field === 'code' ? val : Number(val); };
-
     let lastTotalCredits = 0, lastTotalWeighted = 0;
     window.calculateCWA = () => {
-      const prevCredits = Number(document.getElementById('prevCredits').value) || 0;
-      const prevMarks = Number(document.getElementById('prevMarks').value) || 0;
-      let semCredits = 0, semWeighted = 0;
-      courses.forEach(c => { semCredits += c.credit; semWeighted += c.credit * c.mark; });
-      const totalCredits = prevCredits + semCredits;
-      const totalWeighted = prevMarks + semWeighted;
+      const prevCredits = Number(document.getElementById('prevCredits').value) || 0; const prevMarks = Number(document.getElementById('prevMarks').value) || 0;
+      let semCredits = 0, semWeighted = 0; courses.forEach(c => { semCredits += c.credit; semWeighted += c.credit * c.mark; });
+      const totalCredits = prevCredits + semCredits; const totalWeighted = prevMarks + semWeighted;
       const cwa = totalCredits > 0 ? (totalWeighted / totalCredits).toFixed(2) : '0.00';
       lastTotalCredits = totalCredits; lastTotalWeighted = totalWeighted;
       document.getElementById('cwaResult').textContent = `Your CWA: ${cwa}% (Total Credits: ${totalCredits})`;
@@ -814,115 +876,51 @@
       localStorage.setItem('traphse_cwa_history', JSON.stringify(hist.slice(-10)));
       renderHistory(); showToast("✅ CWA saved");
     };
-
     function renderHistory() {
-      const box = document.getElementById('cwaHistory');
-      if (!box) return;
+      const box = document.getElementById('cwaHistory'); if (!box) return;
       const hist = JSON.parse(localStorage.getItem('traphse_cwa_history') || '[]');
       box.innerHTML = hist.length ? hist.map(h => `• <strong>${h.cwa}%</strong> (${h.credits} credits) — ${h.date}`).join('<br>') : "No saved calculations yet.";
     }
-
     window.calculateTargetCWA = () => {
-      const target = Number(document.getElementById('targetCWA').value);
-      const nextCred = Number(document.getElementById('nextCredits').value);
+      const target = Number(document.getElementById('targetCWA').value); const nextCred = Number(document.getElementById('nextCredits').value);
       if (!target || !nextCred) return showToast("Enter target CWA and next credits");
       const neededAvg = (target * (lastTotalCredits + nextCred) - lastTotalWeighted) / nextCred;
       document.getElementById('targetResult').textContent = `You need an average of ${neededAvg.toFixed(2)}% next semester to reach ${target}% CWA.`;
     };
 
+    // CONNECT
     window.toggleMusic = () => {
-      const m = document.getElementById('bgMusic'); const btn = document.getElementById('musicBtn');
-      if (!m || !btn) return;
-      if (m.paused) { m.play(); btn.textContent = "⏸ Pause Study Music"; showToast("🎵 Playing"); }
-      else { m.pause(); btn.textContent = "🎵 Play Study Music"; }
+      const m = document.getElementById('bgMusic'); const btn = document.getElementById('musicBtn'); if (!m || !btn) return;
+      if (m.paused) { m.play(); btn.textContent = "⏸ Pause Study Music"; showToast("🎵 Playing"); } else { m.pause(); btn.textContent = "🎵 Play Study Music"; }
     };
-
     const QUOTES = ["Success is the sum of small efforts repeated day in and day out.", "Push yourself, because no one else is going to do it for you.", "Great things never come from comfort zones.", "Dream it. Believe it. Build it.", "Your CWA is built one study session at a time."];
-    window.newQuote = () => {
-      const box = document.getElementById('quoteBox');
-      if (box) box.textContent = `"${QUOTES[Math.floor(Math.random() * QUOTES.length)]}"`;
-    };
-
-    window.joinJitsi = () => {
-      const room = (document.getElementById('roomName').value || 'TRAPHSE-Study-Room').trim();
-      document.getElementById('jitsiWrap').innerHTML = `<iframe class="jitsi" src="https://meet.jit.si/${encodeURIComponent(room)}" allow="camera; microphone; fullscreen; display-capture"></iframe>`;
-      showToast("🎥 Joined: " + room);
-    };
+    window.newQuote = () => { const box = document.getElementById('quoteBox'); if (box) box.textContent = `"${QUOTES[Math.floor(Math.random() * QUOTES.length)]}"`; };
+    window.joinJitsi = () => { const room = (document.getElementById('roomName').value || 'TRAPHSE-Study-Room').trim(); document.getElementById('jitsiWrap').innerHTML = `<iframe class="jitsi" src="https://meet.jit.si/${encodeURIComponent(room)}" allow="camera; microphone; fullscreen; display-capture"></iframe>`; showToast("🎥 Joined: " + room); };
     window.quickRoom = (room) => { document.getElementById('roomName').value = room; window.joinJitsi(); };
-
     window.createForumPost = async () => {
-      const category = document.getElementById('forumCategory').value;
-      const name = (document.getElementById('forumName').value || 'Anonymous').trim();
-      const text = document.getElementById('forumText').value.trim();
+      const category = document.getElementById('forumCategory').value; const name = (document.getElementById('forumName').value || 'Anonymous').trim(); const text = document.getElementById('forumText').value.trim();
       if (!text) return showToast("Write something first");
-      try {
-        await addDoc(collection(db, "forum"), { category, name, text, createdAt: serverTimestamp() });
-        document.getElementById('forumText').value = '';
-        showToast("✅ Posted");
-      } catch (e) { showToast("❌ Failed: " + e.message); }
+      try { await addDoc(collection(db, "forum"), { category, name, text, createdAt: serverTimestamp() }); document.getElementById('forumText').value = ''; showToast("✅ Posted"); } catch (e) { showToast("❌ Failed: " + e.message); }
     };
-
     function listenToForum() {
-      const box = document.getElementById('forumPosts');
-      if (!box) return;
+      const box = document.getElementById('forumPosts'); if (!box) return;
       onSnapshot(query(collection(db, "forum"), orderBy("createdAt", "desc")), (snap) => {
         if (snap.empty) { box.innerHTML = "No posts yet."; return; }
         box.innerHTML = '';
-        snap.forEach(d => {
-          const p = d.data();
-          box.innerHTML += `<div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface);">
-            <div style="font-size:11px;color:var(--primary);font-weight:600;">${p.category}</div>
-            <div style="font-weight:600;">${p.name}</div>
-            <div>${p.text}</div></div>`;
-        });
+        snap.forEach(d => { const p = d.data(); box.innerHTML += `<div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface);"><div style="font-size:11px;color:var(--primary);font-weight:600;">${p.category}</div><div style="font-weight:600;">${p.name}</div><div>${p.text}</div></div>`; });
       });
     }
 
-    window.submitTrafficReport = async () => {
-      try {
-        await addDoc(collection(db, "traffic_reports"), {
-          type: document.getElementById('trafficType').value,
-          location: document.getElementById('trafficLocation').value,
-          note: document.getElementById('trafficNote').value.trim(),
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('trafficNote').value = '';
-        showToast("✅ Traffic report submitted");
-      } catch (e) { showToast("❌ Failed"); }
-    };
-
-    window.submitFloodReport = async () => {
-      try {
-        await addDoc(collection(db, "flood_reports"), {
-          type: document.getElementById('floodType').value,
-          location: document.getElementById('floodLocation').value,
-          note: document.getElementById('floodNote').value.trim(),
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('floodNote').value = '';
-        showToast("✅ Flood report submitted");
-      } catch (e) { showToast("❌ Failed"); }
-    };
-
+    // REPORTS
+    window.submitTrafficReport = async () => { try { await addDoc(collection(db, "traffic_reports"), { type: document.getElementById('trafficType').value, location: document.getElementById('trafficLocation').value, note: document.getElementById('trafficNote').value.trim(), createdAt: serverTimestamp() }); document.getElementById('trafficNote').value = ''; showToast("✅ Traffic report submitted"); } catch (e) { showToast("❌ Failed"); } };
+    window.submitFloodReport = async () => { try { await addDoc(collection(db, "flood_reports"), { type: document.getElementById('floodType').value, location: document.getElementById('floodLocation').value, note: document.getElementById('floodNote').value.trim(), createdAt: serverTimestamp() }); document.getElementById('floodNote').value = ''; showToast("✅ Flood report submitted"); } catch (e) { showToast("❌ Failed"); } };
     function listenReports() {
-      const tBox = document.getElementById('trafficReportsList');
-      const fBox = document.getElementById('floodReportsList');
+      const tBox = document.getElementById('trafficReportsList'); const fBox = document.getElementById('floodReportsList');
       if (tBox) {
         onSnapshot(query(collection(db, "traffic_reports"), orderBy("createdAt", "desc")), (snap) => {
           const reports = [];
-          if (snap.empty) { tBox.innerHTML = "No traffic reports yet."; }
-          else {
-            tBox.innerHTML = '';
-            snap.forEach(d => {
-              const r = d.data();
-              reports.push(r);
-              const time = r.createdAt?.toMillis ? new Date(r.createdAt.toMillis()).toLocaleString() : 'Just now';
-              tBox.innerHTML += `<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--surface);">
-                <strong>${r.type}</strong> @ ${r.location} <span style="font-size:11px;color:var(--muted);">(${time})</span>
-                <div>${r.note || ''}</div>
-                <div style="font-size:11px;color:var(--primary);">Community Report</div></div>`;
-            });
-          }
+          if (snap.empty) tBox.innerHTML = "No traffic reports yet.";
+          else { tBox.innerHTML = ''; snap.forEach(d => { const r = d.data(); reports.push(r); const time = r.createdAt?.toMillis ? new Date(r.createdAt.toMillis()).toLocaleString() : 'Just now'; tBox.innerHTML += `<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--surface);"><strong>${r.type}</strong> @ ${r.location} <span style="font-size:11px;color:var(--muted);">(${time})</span><div>${r.note || ''}</div><div style="font-size:11px;color:var(--primary);">Community Report</div></div>`; }); }
           renderTrafficMarkersOnMap(reports);
         });
       }
@@ -930,198 +928,233 @@
         onSnapshot(query(collection(db, "flood_reports"), orderBy("createdAt", "desc")), (snap) => {
           if (snap.empty) { fBox.innerHTML = "No flood reports yet."; return; }
           fBox.innerHTML = '';
-          snap.forEach(d => {
-            const r = d.data();
-            const time = r.createdAt?.toMillis ? new Date(r.createdAt.toMillis()).toLocaleString() : 'Just now';
-            fBox.innerHTML += `<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--surface);">
-              <strong>${r.type}</strong> @ ${r.location} <span style="font-size:11px;color:var(--muted);">(${time})</span>
-              <div>${r.note || ''}</div>
-              <div style="font-size:11px;color:var(--primary);">Community Report</div></div>`;
-          });
+          snap.forEach(d => { const r = d.data(); const time = r.createdAt?.toMillis ? new Date(r.createdAt.toMillis()).toLocaleString() : 'Just now'; fBox.innerHTML += `<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--surface);"><strong>${r.type}</strong> @ ${r.location} <span style="font-size:11px;color:var(--muted);">(${time})</span><div>${r.note || ''}</div><div style="font-size:11px;color:var(--primary);">Community Report</div></div>`; });
         });
       }
     }
 
-    window.renderSafety = () => {
-      const box = document.getElementById('safetyList');
-      if (!box) return;
-      box.innerHTML = SAFETY_HOTSPOTS.map(h => `
-        <div style="padding:10px;border:1px solid var(--border);border-left:4px solid ${h.color};border-radius:8px;background:var(--surface);">
-          <strong>${h.area}</strong> <span style="font-size:11px;font-weight:700;color:${h.color};"> • ${h.level}</span>
-          <p style="font-size:13px;color:var(--muted);margin-top:4px;">${h.tip}</p>
-        </div>`).join('');
-    };
-
-    window.submitSafetyReport = async () => {
-      try {
-        await addDoc(collection(db, "safety_reports"), {
-          type: document.getElementById('safetyRiskType').value,
-          location: document.getElementById('safetyLocation').value,
-          note: document.getElementById('safetyNote').value.trim(),
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('safetyNote').value = '';
-        showToast("✅ Safety report submitted");
-      } catch (e) { showToast("❌ Failed"); }
-    };
-
+    // SAFETY
+    window.renderSafety = () => { const box = document.getElementById('safetyList'); if (!box) return; box.innerHTML = SAFETY_HOTSPOTS.map(h => `<div style="padding:10px;border:1px solid var(--border);border-left:4px solid ${h.color};border-radius:8px;background:var(--surface);"><strong>${h.area}</strong> <span style="font-size:11px;font-weight:700;color:${h.color};"> • ${h.level}</span><p style="font-size:13px;color:var(--muted);margin-top:4px;">${h.tip}</p></div>`).join(''); };
+    window.submitSafetyReport = async () => { try { await addDoc(collection(db, "safety_reports"), { type: document.getElementById('safetyRiskType').value, location: document.getElementById('safetyLocation').value, note: document.getElementById('safetyNote').value.trim(), createdAt: serverTimestamp() }); document.getElementById('safetyNote').value = ''; showToast("✅ Safety report submitted"); } catch (e) { showToast("❌ Failed"); } };
     function listenSafetyReports() {
-      const box = document.getElementById('safetyReportsList');
-      if (!box) return;
+      const box = document.getElementById('safetyReportsList'); if (!box) return;
       onSnapshot(query(collection(db, "safety_reports"), orderBy("createdAt", "desc")), (snap) => {
         if (snap.empty) { box.innerHTML = "No community safety reports yet."; return; }
         box.innerHTML = '';
-        snap.forEach(d => {
-          const r = d.data();
-          const time = r.createdAt?.toMillis ? new Date(r.createdAt.toMillis()).toLocaleString() : 'Just now';
-          box.innerHTML += `<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--surface);">
-            <strong>${r.type}</strong> @ ${r.location} <span style="font-size:11px;color:var(--muted);">(${time})</span>
-            <div>${r.note || ''}</div>
-            <div style="font-size:11px;color:#ef4444;">Community Report — Awaiting Verification</div></div>`;
-        });
+        snap.forEach(d => { const r = d.data(); const time = r.createdAt?.toMillis ? new Date(r.createdAt.toMillis()).toLocaleString() : 'Just now'; box.innerHTML += `<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--surface);"><strong>${r.type}</strong> @ ${r.location} <span style="font-size:11px;color:var(--muted);">(${time})</span><div>${r.note || ''}</div><div style="font-size:11px;color:#ef4444;">Community Report</div></div>`; });
       });
     }
 
-    window.filterExplore = (cat) => {
-      const box = document.getElementById('exploreList');
-      if (!box) return;
-      box.innerHTML = EXPLORE_ITEMS.filter(i => i.cat === cat).map(i => `
-        <div style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);">
-          <strong style="color:var(--primary);">${i.name}</strong>
-          <p style="font-size:13px;color:var(--muted);margin-top:4px;">${i.desc}</p>
-        </div>`).join('');
-    };
+    // EXPLORE
+    window.filterExplore = (cat) => { const box = document.getElementById('exploreList'); if (!box) return; box.innerHTML = EXPLORE_ITEMS.filter(i => i.cat === cat).map(i => `<div style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);"><strong style="color:var(--primary);">${i.name}</strong><p style="font-size:13px;color:var(--muted);margin-top:4px;">${i.desc}</p></div>`).join(''); };
 
-    function renderNavList() {
-      const box = document.getElementById('navList');
-      if (!box) return;
-      box.innerHTML = CAMPUS_STOPS.map(s => `<button class="primary" onclick="focusStop(${s.lat},${s.lng},'${s.name}')">${s.name}</button>`).join('');
-    }
-
-    window.filterNavigation = () => {
-      const q = (document.getElementById('navSearch').value || '').toLowerCase();
-      const box = document.getElementById('navList');
-      if (!box) return;
-      box.innerHTML = CAMPUS_STOPS.filter(s => s.name.toLowerCase().includes(q))
-        .map(s => `<button class="primary" onclick="focusStop(${s.lat},${s.lng},'${s.name}')">${s.name}</button>`).join('');
-    };
-
-    window.focusStop = (lat, lng, name) => {
-      const res = document.getElementById('navResult');
-      if (res) { res.style.display = 'block'; res.innerHTML = `📍 <strong>${name}</strong> (${lat}, ${lng})`; }
-      showToast("📍 " + name);
-    };
-
-    function populateStopSelects() {
-      const a = document.getElementById('fromStop');
-      const b = document.getElementById('toStop');
-      if (!a || !b) return;
-      const opts = CAMPUS_STOPS.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
-      a.innerHTML = opts; b.innerHTML = opts; b.selectedIndex = 4;
-    }
-
-    window.estimateCampusTrip = () => {
-      const a = CAMPUS_STOPS.find(s => s.name === document.getElementById('fromStop').value);
-      const b = CAMPUS_STOPS.find(s => s.name === document.getElementById('toStop').value);
-      if (!a || !b) return;
-      const dist = Math.round(Math.hypot((a.lat - b.lat) * 111320, (a.lng - b.lng) * 111320 * Math.cos(a.lat * Math.PI / 180)));
-      document.getElementById('tripEstimate').textContent = `Distance: ${dist}m • Walk ~${Math.max(1, Math.round(dist / 80))} min`;
-    };
-
-    window.clearLocalCache = () => {
-      localStorage.removeItem('traphse_cwa_history');
-      localStorage.removeItem('traphse_feedback');
-      showToast("🧹 Cache cleared");
-    };
-
-    window.toggleTheme = () => {
-      document.body.classList.toggle('dark');
-      const isDark = document.body.classList.contains('dark');
-      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
-      localStorage.setItem('traphse_theme', isDark ? 'dark' : 'light');
-    };
-    if (localStorage.getItem('traphse_theme') === 'dark') {
-      document.body.classList.add('dark');
-      document.getElementById('themeBtn').textContent = '☀️';
-    }
-
-    function getReminders() { return JSON.parse(localStorage.getItem('traphse_reminders') || '[]'); }
-    function saveReminders(list) { localStorage.setItem('traphse_reminders', JSON.stringify(list)); renderReminders(); }
-
-    window.addReminder = () => {
-      const title = document.getElementById('remTitle').value.trim();
-      const type = document.getElementById('remType').value;
-      const date = document.getElementById('remDate').value;
-      const note = document.getElementById('remNote').value.trim();
-      if (!title || !date) return showToast("Enter title and date/time");
-      const list = getReminders();
-      list.push({ id: Date.now(), title, type, date, note });
-      saveReminders(list);
-      document.getElementById('remTitle').value = '';
-      document.getElementById('remDate').value = '';
-      document.getElementById('remNote').value = '';
-      showToast("🔔 Reminder saved");
-    };
-
-    window.deleteReminder = (id) => {
-      saveReminders(getReminders().filter(r => r.id !== id));
-      showToast("🗑️ Reminder deleted");
-    };
-
-    window.renderReminders = () => {
-      const box = document.getElementById('remindersList');
-      if (!box) return;
-      const list = getReminders().sort((a, b) => new Date(a.date) - new Date(b.date));
-      if (!list.length) { box.innerHTML = "No reminders yet. Add one above!"; return; }
-      const now = Date.now();
-      box.innerHTML = list.map(r => {
-        const diff = new Date(r.date).getTime() - now;
-        let badge = "🟢 Upcoming", color = "#22c55e";
-        if (diff < 0) { badge = "🔴 Overdue"; color = "#ef4444"; }
-        else if (diff < 86400000 * 2) { badge = "🟡 Due Soon"; color = "#f59e0b"; }
-        return `
-          <div style="padding:10px;border:1px solid var(--border);border-left:4px solid ${color};border-radius:8px;background:var(--surface);">
-            <strong>${r.type}</strong>: ${r.title}
-            <div style="font-size:12px;color:var(--muted);">${new Date(r.date).toLocaleString()}</div>
-            <div style="font-size:11px;font-weight:700;color:${color};">${badge}</div>
-            ${r.note ? `<div style="font-size:12px;color:var(--muted);">${r.note}</div>` : ''}
-            <button class="danger" style="margin-top:6px;padding:5px 8px;font-size:11px;" onclick="deleteReminder(${r.id})">Delete</button>
-          </div>`;
+    // GHANA LOCATIONS
+    window.filterGhanaLocations = () => {
+      const box = document.getElementById('ghanaLocationsList'); if (!box) return;
+      const region = document.getElementById('ghanaRegion').value; const cat = document.getElementById('ghanaCategory').value; const q = (document.getElementById('ghanaSearch').value || '').toLowerCase();
+      const filtered = GHANA_LOCATIONS.filter(l => (region === 'All' || l.region === region) && (cat === 'All' || l.cat === cat) && (!q || l.name.toLowerCase().includes(q) || l.city.toLowerCase().includes(q) || l.desc.toLowerCase().includes(q)));
+      if (!filtered.length) { box.innerHTML = "No matching facilities found."; return; }
+      box.innerHTML = filtered.map(l => {
+        const dist = userLatLng ? Math.round(Math.hypot((userLatLng.lat - l.lat) * 111320, (userLatLng.lng - l.lng) * 111320 * Math.cos(userLatLng.lat * Math.PI / 180))) : null;
+        return `<div style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);"><strong style="color:var(--primary);">${l.name}</strong><div style="font-size:12px;color:var(--muted);">${l.cat} • ${l.city} (${l.region} Region)${dist ? ` • ${dist}m away` : ''}</div><p style="font-size:12px;color:var(--muted);margin-top:4px;">${l.desc}</p><a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" class="primary" style="display:inline-block;margin-top:6px;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:12px;">🧭 Directions</a></div>`;
       }).join('');
     };
+    window.locateUserForGhana = () => { if (!navigator.geolocation) return showToast("GPS not supported"); navigator.geolocation.getCurrentPosition(pos => { userLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude }; filterGhanaLocations(); showToast("📍 Location updated"); }, () => showToast("❌ GPS permission denied")); };
 
+    // ROUTES
+    function initRouteSelects() {
+      const a = document.getElementById('distCityA'); const b = document.getElementById('distCityB');
+      if (!a || !b || a.options.length) return;
+      const opts = Object.keys(MAJOR_CITIES).map(c => `<option value="${c}">${c}</option>`).join('');
+      a.innerHTML = opts; b.innerHTML = opts; a.selectedIndex = 0; b.selectedIndex = 1; quickCityDistance();
+    }
+    window.quickCityDistance = () => {
+      const a = MAJOR_CITIES[document.getElementById('distCityA').value]; const b = MAJOR_CITIES[document.getElementById('distCityB').value]; if (!a || !b) return;
+      const d = Math.round(Math.hypot((a.lat - b.lat) * 111.32, (a.lng - b.lng) * 111.32 * Math.cos(a.lat * Math.PI / 180)));
+      document.getElementById('cityDistResult').textContent = `Straight-line distance: ~${d} km`;
+    };
+    window.planRoute = () => {
+      const from = document.getElementById('routeFrom').value.trim(); const to = document.getElementById('routeTo').value.trim();
+      if (!from || !to) return showToast("Enter both From and To");
+      const res = document.getElementById('routeResult'); res.style.display = 'block';
+      res.innerHTML = `📍 From: <strong>${from}</strong><br>🏁 To: <strong>${to}</strong><br><br>Open in Google Maps for live turn-by-turn directions and road ETA.`;
+      showToast("🧭 Route ready");
+    };
+    window.openExternalGoogleMaps = () => {
+      const from = encodeURIComponent(document.getElementById('routeFrom').value.trim()); const to = encodeURIComponent(document.getElementById('routeTo').value.trim());
+      if (!to) return showToast("Enter destination");
+      window.open(`https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${to}`, '_blank');
+    };
+
+    // VOICE
+    let recognition = null;
+    window.startVoiceSearch = () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { document.getElementById('voiceStatus').textContent = "Voice recognition not supported—use text fallback."; return; }
+      recognition = new SR(); recognition.lang = 'en-GH';
+      document.getElementById('voiceStatus').textContent = "🎙️ Listening... speak now";
+      recognition.onresult = (e) => { const text = e.results[0][0].transcript; document.getElementById('voiceStatus').textContent = "Heard: \"" + text + "\""; processVoiceCommand(text); };
+      recognition.onerror = () => { document.getElementById('voiceStatus').textContent = "❌ Voice error—try again or type below."; };
+      recognition.start();
+    };
+    window.processVoiceCommand = (cmd) => {
+      const q = (cmd || '').toLowerCase().trim(); if (!q) return;
+      const res = document.getElementById('voiceResult'); res.style.display = 'block';
+      if (q.includes('hospital') || q.includes('clinic')) { res.innerHTML = "🏥 Opening Hospitals locator..."; go('ghana'); document.getElementById('ghanaCategory').value = 'Hospital'; filterGhanaLocations(); }
+      else if (q.includes('police')) { res.innerHTML = "🚔 Opening Police Stations..."; go('ghana'); document.getElementById('ghanaCategory').value = 'Police'; filterGhanaLocations(); }
+      else if (q.includes('university') || q.includes('knust')) { res.innerHTML = "🎓 Opening Universities..."; go('ghana'); document.getElementById('ghanaCategory').value = 'University'; filterGhanaLocations(); }
+      else if (q.includes('health')) { res.innerHTML = "🏥 Opening Health Hub..."; go('health'); }
+      else if (q.includes('shuttle') || q.includes('track')) { res.innerHTML = "🚌 Opening Live Tracker..."; go('tracker'); }
+      else if (q.includes('ken')) { res.innerHTML = "🤖 Opening Ken AI..."; go('kenai'); }
+      else { res.innerHTML = "🤖 Sending to Ken AI..."; go('kenai'); setTimeout(() => { document.getElementById('kenAiInput').value = cmd; sendKenAi(); }, 300); }
+      if ('speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance(res.textContent));
+    };
+
+    // KEN AI
+    function initKenAi() {
+      const box = document.getElementById('kenAiChat'); if (!box || box.dataset.init) return;
+      box.dataset.init = "1";
+      const saved = JSON.parse(localStorage.getItem('traphse_kenai_chat') || '[]');
+      box.innerHTML = saved.length ? saved.map(m => `<div class="chat-msg ${m.role === 'user' ? 'chat-user' : 'chat-ai'}">${m.text}</div>`).join('') : `<div class="chat-msg chat-ai">👋 Hi, I'm <strong>Ken AI</strong>. Ask me about TRAPHSE, KNUST, Geography, GIS, health education, or say "Find nearest hospital".</div>`;
+    }
+    window.sendKenAi = () => { const input = document.getElementById('kenAiInput'); const text = input.value.trim(); if (!text) return; input.value = ''; appendKenAi('user', text); setTimeout(() => respondKenAi(text), 250); };
+    window.askKenAiQuick = (q) => { appendKenAi('user', q); setTimeout(() => respondKenAi(q), 250); };
+    function appendKenAi(role, text) {
+      const box = document.getElementById('kenAiChat'); if (!box) return;
+      const div = document.createElement('div'); div.className = `chat-msg ${role === 'user' ? 'chat-user' : 'chat-ai'}`; div.textContent = text;
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+      const saved = JSON.parse(localStorage.getItem('traphse_kenai_chat') || '[]'); saved.push({ role, text }); localStorage.setItem('traphse_kenai_chat', JSON.stringify(saved.slice(-30)));
+    }
+    function respondKenAi(q) {
+      const lower = q.toLowerCase(); let reply = "";
+      if (lower.includes('hospital') || lower.includes('clinic')) reply = "Open the 🗺️ Ghana tab → filter by 🏥 Hospitals to see verified facilities like KATH and KNUST UHS with directions.";
+      else if (lower.includes('gis') || lower.includes('remote sensing')) reply = "GIS captures, stores, analyses and visualises spatial data. Remote Sensing collects Earth observation data via satellites/sensors. KNUST's Geography & Rural Development department specialises in both.";
+      else if (lower.includes('shuttle') || lower.includes('track')) reply = "Open 🚌 Tracker → tap 'View as Rider' → you'll see live GPS position, speed, accuracy, and nearest KNUST stop on the 2D/3D map.";
+      else if (lower.includes('health') || lower.includes('bmi')) reply = "Visit the 🏥 Health Hub for educational wellness info, BMI calculator, menstrual tracker, nutrition (Ghana foods), fitness, and mental wellbeing.";
+      else if (lower.includes('cwa')) reply = "Use 🎓 Academics → enter course credits & marks → Calculate CWA. You can also set a Target CWA.";
+      else if (lower.includes('who are you') || lower.includes('ken')) reply = "I am Ken AI, the TRAPHSE assistant. I guide you around the app and answer KNUST/GIS/health education questions. A secure AI API key can be connected for general open-ended questions.";
+      else reply = "I can help with TRAPHSE features (Tracker, Ghana Map, Health Hub, CWA, Academic Centre, Routes, Voice Search). Try: 'Find nearest hospital' or 'Explain GIS'.";
+      appendKenAi('assistant', reply);
+      if ('speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance(reply));
+    }
+    window.clearKenAi = () => { localStorage.removeItem('traphse_kenai_chat'); const box = document.getElementById('kenAiChat'); if (box) box.innerHTML = `<div class="chat-msg chat-ai">Chat cleared. Ask me anything!</div>`; showToast("🗑️ Chat cleared"); };
+
+    // ACADEMIC CENTRE
+    function getAcademicDocs() { return JSON.parse(localStorage.getItem('traphse_academic_docs') || '[]'); }
+    function saveAcademicDocs(list) { localStorage.setItem('traphse_academic_docs', JSON.stringify(list)); renderAcademicDocs(); }
+    window.uploadAcademicDoc = () => {
+      const title = document.getElementById('docTitle').value.trim() || "Untitled Document";
+      const fileInput = document.getElementById('docFile'); const file = fileInput.files[0];
+      if (!file) return showToast("Choose a file first");
+      const reader = new FileReader();
+      reader.onload = () => {
+        const content = file.name.endsWith('.txt') ? reader.result : `[Uploaded ${file.name} (${Math.round(file.size/1024)} KB). Full PDF/PPTX parsing requires a backend AI parser.]`;
+        const docs = getAcademicDocs(); docs.push({ id: Date.now(), title, fileName: file.name, size: Math.round(file.size/1024), content });
+        saveAcademicDocs(docs); document.getElementById('docTitle').value = ''; fileInput.value = ''; showToast("✅ Document saved");
+      };
+      reader.readAsText(file);
+    };
+    function renderAcademicDocs() {
+      const box = document.getElementById('academicDocsList'); if (!box) return;
+      const docs = getAcademicDocs(); if (!docs.length) { box.innerHTML = "No documents uploaded yet."; return; }
+      box.innerHTML = docs.map(d => `<div style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);"><strong style="color:var(--primary);">${d.title}</strong><div style="font-size:11px;color:var(--muted);">${d.fileName} (${d.size} KB)</div><div style="display:flex;gap:6px;margin-top:6px;"><button class="primary" style="font-size:11px;padding:6px 8px;" onclick="askDocSummary(${d.id})">📝 Summarise</button><button class="danger" style="font-size:11px;padding:6px 8px;" onclick="deleteAcademicDoc(${d.id})">Delete</button></div></div>`).join('');
+    }
+    window.deleteAcademicDoc = (id) => { saveAcademicDocs(getAcademicDocs().filter(d => d.id !== id)); showToast("🗑️ Deleted"); };
+    window.askDocSummary = (id) => { const doc = getAcademicDocs().find(d => d.id === id); if (!doc) return; alert(`📝 ${doc.title}\n\n${doc.content.slice(0, 600)}${doc.content.length > 600 ? '...' : ''}`); };
+    window.generatePracticeQuestions = () => {
+      const topic = document.getElementById('genTopic').value.trim() || "General Study"; const box = document.getElementById('generatedQuestions');
+      box.innerHTML = `<strong>Practice Questions — ${topic}:</strong><ol style="padding-left:18px;margin-top:6px;"><li>Define ${topic} in your own words.</li><li>List three key applications of ${topic} in Ghana.</li><li>Explain two challenges related to ${topic}.</li><li>Compare ${topic} with a related concept.</li><li>Discuss how ${topic} supports sustainable development.</li></ol>`;
+      localStorage.setItem('traphse_generated_notes', box.innerHTML); showToast("✅ 5 questions generated");
+    };
+    window.downloadStudyNotes = () => {
+      const notes = localStorage.getItem('traphse_generated_notes') || "No notes generated yet.";
+      const blob = new Blob([notes.replace(/<[^>]+>/g, '')], { type: 'text/plain' }); const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'TRAPHSE_Study_Notes.txt'; a.click(); showToast("⬇️ Notes downloaded");
+    };
+
+    // HEALTH HUB
+    const HEALTH_TOPICS = {
+      general: "<strong>🩺 General Health:</strong> Common concerns include headache, fever, cough/cold, stomach pain, back pain, allergies, dehydration. Seek medical care if symptoms are severe, persistent, or accompanied by high fever, chest pain, or difficulty breathing.",
+      nutrition: "<strong>🥗 Nutrition (Ghana Foods):</strong> Balance rice, beans, yam, plantain, cassava, kontomire, garden eggs, fish, eggs, groundnuts, fruits & vegetables. Drink clean water. Avoid excess fried/oily foods and sugary drinks.",
+      fitness: "<strong>🏃 Fitness & Weight:</strong> Aim for 30 mins walking daily, strength exercises 2–3x/week, stretching, and adequate sleep. Healthy weight loss/gain comes from balanced meals and consistency—never crash diets.",
+      women: "<strong>🌸 Women's & Menstrual Health:</strong> Typical cycles range 21–35 days. Track your period, cramps, and flow. Gentle exercise, hydration, and heat packs help mild cramps. Seek care for severe pain, fainting, fever, or very heavy bleeding.",
+      men: "<strong>💪 Men's Health:</strong> Focus on cardiovascular fitness, balanced diet, healthy weight, sleep, stress management, and preventive screening (blood pressure, diabetes, prostate/testicular awareness).",
+      mental: "<strong>🧠 Mental Wellbeing:</strong> Manage academic stress with rest, exercise, talking to trusted friends, and limiting burnout. If you feel overwhelmed or unsafe, contact a professional counsellor or health worker immediately.",
+      prevention: "<strong>🛡️ Disease Prevention:</strong> Use treated mosquito nets (malaria), wash hands & drink safe water (cholera/typhoid), practise safe hygiene, and attend routine screenings for hypertension and diabetes.",
+      emergency: "<strong>🚨 Warning Signs:</strong> Severe chest pain, difficulty breathing, loss of consciousness, stroke signs (face drooping, arm weakness, speech difficulty), or severe bleeding require IMMEDIATE emergency care. Call 193 (Ambulance) / 112."
+    };
+    window.showHealthTopic = (key) => { const box = document.getElementById('healthTopicBox'); if (box) box.innerHTML = HEALTH_TOPICS[key] || HEALTH_TOPICS.general; };
+    window.calculateBMI = () => {
+      const w = Number(document.getElementById('bmiWeight').value); const h = Number(document.getElementById('bmiHeight').value) / 100;
+      if (!w || !h) return showToast("Enter weight and height");
+      const bmi = (w / (h * h)).toFixed(1);
+      let cat = "Normal"; if (bmi < 18.5) cat = "Underweight"; else if (bmi < 25) cat = "Normal"; else if (bmi < 30) cat = "Overweight"; else cat = "Obese";
+      document.getElementById('bmiResult').textContent = `BMI: ${bmi} (${cat})`;
+    };
+    window.savePeriodTracker = () => {
+      const start = document.getElementById('periodStart').value; const len = Number(document.getElementById('cycleLength').value) || 28;
+      if (!start) return showToast("Select first day of last period");
+      const startDate = new Date(start); const nextPeriod = new Date(startDate.getTime() + len * 86400000); const ovul = new Date(nextPeriod.getTime() - 14 * 86400000);
+      localStorage.setItem('traphse_period_data', JSON.stringify({ start, len, nextPeriod: nextPeriod.toISOString().split('T')[0], ovul: ovul.toISOString().split('T')[0] }));
+      document.getElementById('periodResult').innerHTML = `Estimated next period: <strong>${nextPeriod.toDateString()}</strong><br>Estimated ovulation window: <strong>~${ovul.toDateString()}</strong><br><small>Estimates only—not medical advice.</small>`;
+      showToast("🌸 Period tracker saved");
+    };
+    if (localStorage.getItem('traphse_period_data')) {
+      const pd = JSON.parse(localStorage.getItem('traphse_period_data')); const box = document.getElementById('periodResult');
+      if (box) box.innerHTML = `Saved — Last period: <strong>${pd.start}</strong>, Cycle: ${pd.len} days. Next estimated: <strong>${pd.nextPeriod}</strong>`;
+    }
+
+    // REMINDERS
+    function getReminders() { return JSON.parse(localStorage.getItem('traphse_reminders') || '[]'); }
+    function saveReminders(list) { localStorage.setItem('traphse_reminders', JSON.stringify(list)); renderReminders(); }
+    window.addReminder = () => {
+      const title = document.getElementById('remTitle').value.trim(); const type = document.getElementById('remType').value; const date = document.getElementById('remDate').value; const note = document.getElementById('remNote').value.trim();
+      if (!title || !date) return showToast("Enter title and date/time");
+      const list = getReminders(); list.push({ id: Date.now(), title, type, date, note }); saveReminders(list);
+      document.getElementById('remTitle').value = ''; document.getElementById('remDate').value = ''; document.getElementById('remNote').value = ''; showToast("🔔 Reminder saved");
+    };
+    window.deleteReminder = (id) => { saveReminders(getReminders().filter(r => r.id !== id)); showToast("🗑️ Deleted"); };
+    window.renderReminders = () => {
+      const box = document.getElementById('remindersList'); if (!box) return;
+      const list = getReminders().sort((a, b) => new Date(a.date) - new Date(b.date));
+      if (!list.length) { box.innerHTML = "No reminders yet."; return; }
+      const now = Date.now();
+      box.innerHTML = list.map(r => {
+        const diff = new Date(r.date).getTime() - now; let badge = "🟢 Upcoming", color = "#22c55e";
+        if (diff < 0) { badge = "🔴 Overdue"; color = "#ef4444"; } else if (diff < 86400000 * 2) { badge = "🟡 Due Soon"; color = "#f59e0b"; }
+        return `<div style="padding:10px;border:1px solid var(--border);border-left:4px solid ${color};border-radius:8px;background:var(--surface);"><strong>${r.type}</strong>: ${r.title}<div style="font-size:12px;color:var(--muted);">${new Date(r.date).toLocaleString()}</div><div style="font-size:11px;font-weight:700;color:${color};">${badge}</div>${r.note ? `<div style="font-size:12px;color:var(--muted);">${r.note}</div>` : ''}<button class="danger" style="margin-top:6px;padding:5px 8px;font-size:11px;" onclick="deleteReminder(${r.id})">Delete</button></div>`;
+      }).join('');
+    };
     window.enableBrowserAlerts = async () => {
       if (!('Notification' in window)) return showToast("Notifications not supported");
       const perm = await Notification.requestPermission();
-      if (perm === 'granted') {
-        showToast("🔔 Device notifications enabled");
-        new Notification("TRAPHSE Reminders Active", { body: "We will alert you for deadlines & updates!" });
-      } else { showToast("❌ Notifications blocked"); }
+      if (perm === 'granted') { showToast("🔔 Notifications enabled"); new Notification("TRAPHSE Reminders Active", { body: "We will alert you for deadlines & updates!" }); } else { showToast("❌ Blocked"); }
     };
-
     function checkDueReminders() {
-      const list = getReminders();
-      const now = Date.now();
-      const due = list.filter(r => {
-        const t = new Date(r.date).getTime();
-        return t > now && t - now < 86400000;
-      });
-      if (due.length) {
-        showToast("⏰ Upcoming: " + due[0].title);
-        if (Notification.permission === 'granted') {
-          new Notification("TRAPHSE Deadline Soon", { body: due[0].title });
-        }
-      }
+      const list = getReminders(); const now = Date.now();
+      const due = list.filter(r => { const t = new Date(r.date).getTime(); return t > now && t - now < 86400000; });
+      if (due.length) showToast("⏰ Upcoming: " + due[0].title);
     }
 
-    const cl = document.getElementById('copyrightLine');
-    if (cl) cl.textContent = `© ${new Date().getFullYear()} TRAPHSE. All rights reserved.`;
+    // UTILITIES / INIT
+    window.clearLocalCache = () => { ['traphse_cwa_history','traphse_reminders','traphse_academic_docs','traphse_kenai_chat'].forEach(k => localStorage.removeItem(k)); showToast("🧹 Local cache cleared"); };
+    window.toggleTheme = () => {
+      document.body.classList.toggle('dark'); const isDark = document.body.classList.contains('dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙'; localStorage.setItem('traphse_theme', isDark ? 'dark' : 'light');
+    };
+    if (localStorage.getItem('traphse_theme') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️'; }
+    const cl = document.getElementById('copyrightLine'); if (cl) cl.textContent = `© ${new Date().getFullYear()} TRAPHSE. All rights reserved.`;
 
     renderCourses();
     renderHistory();
     renderThemeGrid();
     renderReminders();
     checkDueReminders();
+    filterGhanaLocations();
+    initRouteSelects();
+    showHealthTopic('general');
+    renderAcademicDocs();
+    initKenAi();
   </script>
 </body>
 </html>
