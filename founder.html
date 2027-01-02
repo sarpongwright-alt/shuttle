@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the Founder | Wright Kenneth Sarpong</title>
+<meta name="description" content="Founder of TRAPHSE 8.0: geospatial practitioner, youth leader and technology enthusiast.">
+<style>
+:root{--bg:#f3f8fb;--ink:#102a3a;--sea:#0b5c7a;--sun:#f2b705;--card:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1b24;--ink:#e8f1f5;--sea:#6cc4e0;--card:#132a36;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,serif}
+main{max-width:760px;margin:auto;padding:20px}
+.hero{border-bottom:6px solid var(--sun);padding-bottom:20px}
+.hero img{width:130px;height:130px;object-fit:cover;border-radius:50%}
+h1{font-size:2.1rem;line-height:1.15;margin:12px 0;color:var(--sea)}
+h2{color:var(--sea);margin:32px 0 10px}
+h3{font-size:1.05rem}
+ul{padding-left:20px}
+article{background:var(--card);padding:14px;margin:10px 0;border-left:4px solid var(--sea)}
+a{color:var(--sea);overflow-wrap:anywhere}
+.btn{display:block;background:var(--sea);color:var(--bg);padding:12px;margin:8px 0;text-align:center;text-decoration:none;font-weight:bold}
+input{width:100%;padding:12px;font-size:16px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <img src="founder1.jpg" alt="Wright Kenneth Sarpong" onerror="this.remove()">
+  <h1>Wright Kenneth Sarpong</h1>
+  <p>Founder of TRAPHSE 8.0. A Ghanaian student, emerging geospatial practitioner, youth leader and technology enthusiast.</p>
+  <a class="btn" href="#bio">Read my full biography</a>
+</header>
+<div class="social"></div>
+
+<h2 id="bio">Biography</h2>
+<p>Wright is pursuing a BA in Geography and Rural Development at Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, with completion expected in July 2027.</p>
+<p>His interests include GIS, remote sensing, cartography, spatial analysis, environmental geography, geomorphology, hydrology, rural and regional development, climate change, disaster resilience and GeoAI. He applies geospatial methods to flood and landslide risk, land-cover change, watershed and water-resource management.</p>
+<p>His long-term aim is to contribute to geospatial research, environmental monitoring, climate resilience and sustainable development, particularly in Africa.</p>
+
+<h2>Founder-led platforms</h2><div id="platforms"></div>
+<h2>Academic projects and competitions</h2><div id="projects"></div>
+<h2>Experience</h2><div id="work"></div>
+<h2>Leadership</h2><ul id="lead"></ul>
+<h2>Achievements and recognition</h2><ul id="awards"></ul>
+
+<h2>Courses and professional development</h2>
+<input id="find" placeholder="Search courses or organisations" aria-label="Search courses">
+<div id="courses"></div>
+
+<h2>Skills</h2><div id="skills"></div>
+
+<h2>Connect with the founder</h2>
+<div class="social"></div>
+</main>
+<script>
+// EDIT YOUR LINKS HERE. Empty ones stay hidden.
+const links = {
+  "View my LinkedIn profile": "https://www.linkedin.com/in/wright-kenneth-5a256932b",
+  "Follow me on Instagram": "",
+  "See my GitHub": "https://github.com/sarpongwright-alt",
+  "Watch my YouTube": "https://www.youtube.com/@sarpongkennethwright"
+};
+const platforms = [
+  ["TRAPHSE Scholars", "Founder and developer. Helps students find funded Master's and PhD opportunities in the US, Canada, UK and Europe."],
+  ["TRAPHSE 8.0", "Founder and developer. A digital platform bringing together communication, academic resources, AI and information services."],
+  ["TRAPHSE Shuttle Tracker", "Founder and developer. A GPS and mapping project intended to improve access to shuttle locations and routes."]
+];
+const projects = [
+  ["Geospatial Data and Disaster Response Challenge", "First position, November 2026. Organised through Excelerate and Saint Louis University, with 60 participants from 14 countries. Geospatial risk mapping for disaster response."],
+  ["TRAPHSE Exploration, NASA Space Apps 2026", "Team owner and lead of six people from four countries. An interactive story map of retired equipment on the Moon and Mars."],
+  ["SmartDrain Kumasi", "AI and IoT drainage monitoring and flood early-warning proposal, with pilot locations proposed at Ayeduase and Kejetia."],
+  ["AI-based land-cover change detection", "Independent project using AI and geospatial methods."],
+  ["Boabeng-Fiema Monkey Sanctuary", "Student project leader for an academic study of the sanctuary."]
+];
+const work = [
+  ["Project Management Associate, remote internship", "Excelerate and Saint Louis University, Oct–Nov 2026. Led Team 16 and a ten-member subgroup; root-cause analysis, risk management and Gantt planning. Star Performer."],
+  ["Data Visualization and Data Analyst, remote internship", "Excelerate and Saint Louis University, Oct–Nov 2026. Exploratory analysis of 5,733 records."],
+  ["Prompt Engineering Research and Integration", "RIT Tiger STRIPES and Excelerate, Oct–Nov 2026. Star Performer."],
+  ["AI-Powered Data Insights", "Group-based remote internship."]
+];
+const lead = ["Youth Member of Parliament, Kumawu Constituency (YGI–UNYA Ghana 5th Parliament, appointed November 2026)","West African Councillor, International Black System (IBIS), Global Reparation Council, Reparation Nation Limited, London (individual volunteer role)","Yomi Ghana Campus Ambassador, KNUST","Founder and coordinator, GEOSA-KNUST Fun Facts and Information Channel (1,000+ members and followers)","Former Financial Secretary, GEOSA-KNUST (2025–2026)","Former Head, Research and Career Development Committee, GEOSA-KNUST","Peer educator and academic learning support, KNUST"];
+const awards = ["First position, Geospatial Data and Disaster Response Challenge","Star Performer, Project Management Associate internship","Star Performer, Prompt Engineering Research and Integration","Galactic Problem Solver, NASA Space Apps 2026","Youth Member of Parliament, Kumawu","West African Councillor, IBIS","Aspire Leaders Program, Cohort 4 completion","Australian Parliament educational programme","Selected for The Brainy Leadership Team 2027 Leadership Training"];
+const courses = {
+  "Esri GIS and geospatial": ["Spatial Data Science MOOC","Make an Impact with Enterprise GIS","Python for ArcGIS"],
+  "Remote sensing and environment": ["NASA ARSET: Fundamentals of Remote Sensing","NPTEL: Remote Sensing","UNESCO-IHP: Flood Hazard and Exposure Mapping","UNESCO-IHP and University of Florence: Landslide Risk Assessment","UNESCO: Hurricanes and community resilience","EPA Watershed Academy","FAO: Land cover and SDG 15","FAO: Agroforestry","EU Climate Action Academy","European Climate Pact"],
+  "AI and technology": ["Commonwealth AI Academy","Intel Generative AI","KNUST: Fundamentals of Responsible AI","University of Helsinki: Elements of AI","HarvardX: CS50 AI with Python","HP LIFE: AI for Beginners","HP LIFE: Critical Thinking"],
+  "Cybersecurity": ["HarvardX: CS50 Cybersecurity","ENISA cybersecurity courses","UNFPA Information Security"],
+  "Leadership and other learning": ["Australian Parliament educational programme","REP4 Virtual Summit","UNICEF Agora","UN CC:Learn: Net Zero 101","European Union Academy","US Department of State: English for Career Development","FIFA Guardians: Safeguarding","IMF: AML/CFT","Google Ads Apps Certification","Lakuna intercultural communication"]
+};
+const skills = {
+  Geospatial: "GIS, QGIS, Esri technologies, spatial data science, cartography, spatial modelling, hazard mapping, remote sensing",
+  Technology: "Python for GIS (developing), AI, GeoAI, prompt engineering, data visualisation, cybersecurity fundamentals",
+  Professional: "Project management, team leadership, research, stakeholder analysis, peer education, financial administration"
+};
+const $ = s => document.querySelector(s);
+const cards = a => a.map(([t,d]) => `<article><h3>${t}</h3><p>${d}</p></article>`).join("");
+const list = a => a.map(x => `<li>${x}</li>`).join("");
+$("#platforms").innerHTML = cards(platforms);
+$("#projects").innerHTML = cards(projects);
+$("#work").innerHTML = cards(work);
+$("#lead").innerHTML = list(lead);
+$("#awards").innerHTML = list(awards);
+$("#skills").innerHTML = cards(Object.entries(skills));
+document.querySelectorAll(".social").forEach(el => el.innerHTML = Object.entries(links)
+  .filter(([,u]) => u)
+  .map(([t,u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join(""));
+function show(q = "") {
+  $("#courses").innerHTML = Object.entries(courses).map(([group, items]) => {
+    const found = items.filter(i => (group + " " + i).toLowerCase().includes(q.toLowerCase()));
+    return found.length ? `<article><h3>${group}</h3><ul>${list(found)}</ul></article>` : "";
+  }).join("") || "<p>No match. Try another word.</p>";
+}
+$("#find").oninput = e => show(e.target.value);
+show();
+</script>
+</body>
+</html>
